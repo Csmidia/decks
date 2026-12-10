@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Totem Mattinata Noite</title>
+<title>Totem Mattinata Quadro</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Alternativa noturna do totem da Mattinata: tema escuro, categorias em abas e produtos em lista com foto grande.">
+<meta name="description" content="Alternativa do totem da Mattinata como cardápio de parede: fundo amarelo, preço com pontilhado e categorias em letra de cartaz.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Totem de autoatendimento · Mattinata (noite)">
-<meta property="og:description" content="Alternativa noturna do totem da Mattinata: tema escuro, categorias em abas e produtos em lista com foto grande.">
-<meta property="og:url" content="https://deck.criatv.com/mattinata-totem-58cf61-noite/">
-<meta property="og:image" content="https://deck.criatv.com/mattinata-totem-58cf61-noite/og.png">
+<meta property="og:title" content="Totem de autoatendimento · Mattinata (quadro)">
+<meta property="og:description" content="Alternativa do totem da Mattinata como cardápio de parede: fundo amarelo, preço com pontilhado e categorias em letra de cartaz.">
+<meta property="og:url" content="https://deck.criatv.com/mattinata-totem-58cf61-quadro/">
+<meta property="og:image" content="https://deck.criatv.com/mattinata-totem-58cf61-quadro/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#17130f">
+<meta name="theme-color" content="#ffd23f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Figtree:wght@400;500;600;700&display=swap">
 <style>
 /* Totem em retrato, 1080×1920 lógicos, escalado pra caber na tela.
    Tema único de propósito: é um aparelho físico com a marca da loja.
@@ -349,41 +349,80 @@ svg { flex: none; }
 #descanso .selo-prot, #pronto .selo-prot { color: #b0a89e; }
 
 
-/* ===== Alternativa B · Noite: tema escuro, abas no alto, produtos em lista ===== */
-:root { --papel: #221c18; --chao: #15110e; --linha: #3b342e; --tinta: #f7f2ea; --tinta-2: #cfc6bb; --tinta-3: #a99f94;
-  --brasa-texto: #ff8f63; --brasa-clara: #3f2317; --ok-claro: #173d27; --teclado: #2c2621; --foco: #f4c430; color-scheme: dark; }
-.op.sel { background: #3a2116; }
-.oferta { background: #2d2610; }
-.oferta button { background: var(--maionese); color: #17130f; }
-.regra.ok { color: #86e6ae; }
-.regra.obrig { color: #15110e; }
-.btn-perigo { border-color: #6d2d26; color: #ff8a7d; }
-.folha .fechar { color: #202125; }
-.aviso-rapido { background: #f7f2ea; color: #17130f; }
-#btnVerPedido { background: #f7f2ea; color: #17130f; }
-.prod .no-pedido { background: #f7f2ea; color: #17130f; }
-.prod .no-pedido svg { color: var(--brasa-escura); }
-.btn-principal.espera { background: #4b433c; }
-.barra { background: linear-gradient(180deg, rgba(21,17,14,0) 0%, var(--chao) 30%); }
-.passos li.atual { color: #fff; }
-.topo { border-bottom-color: var(--linha); }
-.qr { border-color: var(--linha); }
-.status-ic { background: #d8392b; }
-/* abas de categoria no alto */
+/* ===== Alternativa D · Quadro: cardápio de parede, tipográfico, claro.
+   Fundo branco, faixas amarelas da maionese, preço com pontilhado como no quadro do balcão. ===== */
+:root { --display: "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif; --chao: #f4f4f2; --papel: #ffffff; --linha: #e6e5e1;
+  --brasa-clara: #fff1c2; --amarelo: #ffd23f; }
+.btn-principal { background: var(--tinta); }
+.btn-principal:active:not([disabled]) { background: #000; }
+.btn-principal .preco, .btn-principal b { color: var(--amarelo); }
+.titulo-grande, .titulo-medio, .aguardo h2, .alerta h2, .folha .cab h2 { font-family: var(--display); text-transform: uppercase; letter-spacing: 0; }
+.titulo-grande { font-size: 104px; }
+.forma b { font-family: var(--display); text-transform: uppercase; font-size: 72px; }
+.forma .ic { background: var(--amarelo); color: var(--tinta); }
+.passos li.atual { background: var(--amarelo); }
+.passos li.atual span { background: var(--tinta); }
+.op.sel { border-color: var(--tinta); background: #fffbea; }
+.op.sel .marca { background: var(--tinta); border-color: var(--tinta); }
+.prod .mais { background: var(--tinta); }
+.onde-op:active { border-color: var(--tinta); }
+.onde-op svg { color: var(--tinta); }
+.onde-op:first-child { background: var(--amarelo); border-color: var(--amarelo); }
+.onde-op b { font-family: var(--display); text-transform: uppercase; font-size: 96px; }
+.folha .cab .preco { color: var(--tinta); font-size: 56px; }
+
+/* Abertura: fundo amarelo, foto em moldura e o nome do lanche em letra de cartaz */
+#descanso { background: var(--amarelo); color: var(--tinta); --foco: var(--tinta); }
+.desc-fotos { display: grid; place-items: center; }
+.desc-fotos::after { display: none; }
+.desc-fotos img.f { inset: auto; left: 50%; top: 50%; width: 600px; height: 600px; margin: -300px 0 0 -300px; border: 18px solid #fff; border-radius: 44px; box-shadow: 0 30px 60px rgba(60,40,0,.25); transform: rotate(-3deg) scale(.96); }
+.desc-fotos img.f.on { opacity: 1; transform: rotate(-3deg) scale(1); }
+.desc-marca span { color: var(--tinta); opacity: 1; font-weight: 700; }
+.desc-prato { left: 64px; right: 64px; bottom: 0; flex-direction: row; align-items: center; justify-content: center; gap: 24px; }
+.desc-prato b { font: 900 76px/0.95 var(--display); text-transform: uppercase; }
+.desc-prato .preco { background: var(--tinta); color: var(--amarelo); font: 800 44px var(--display); padding: 6px 22px; border-radius: 14px; }
+.desc-base { padding-top: 56px; gap: 36px; }
+.desc-base h1 { font: 900 124px/1.14 var(--display); text-transform: uppercase; letter-spacing: 0; }
+.desc-base h1 em { color: var(--tinta); background: #fff; padding: 4px 18px 0; border-radius: 16px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.desc-base p { color: #3b3326; }
+.toque { background: var(--tinta); color: var(--amarelo); animation: none; }
+#descanso .selo-prot { color: #5a4a1c; }
+
+/* Cardápio: categorias em letra de cartaz no alto, faixas amarelas fixas ao rolar, itens em lista */
 #cardapio .corpo { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-.trilho { flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 2px solid var(--linha); padding: 18px 28px; gap: 12px; }
-.trilho button { flex: none; flex-direction: row; align-items: baseline; gap: 10px; padding: 20px 28px; border-radius: 999px; background: var(--chao); font-size: 28px; }
-.trilho button small { font-size: 22px; }
-/* produto em linha: foto grande à esquerda */
-.vitrine { padding: 36px 40px 240px; }
-.grade { grid-template-columns: 1fr; gap: 20px; }
-.prod { flex-direction: row; border-radius: 32px; box-shadow: none; border: 2px solid var(--linha); }
-.prod .foto { width: 380px; flex: none; aspect-ratio: 4/3; }
-.prod .info { padding: 28px 32px; }
-.prod .nome { font: 800 38px/1.08 var(--display); }
-.prod .desc { font-size: 25px; -webkit-line-clamp: 3; }
-.prod .valor { font-size: 42px; color: var(--maionese); }
-.vitrine h2 { font-size: 72px; }
+.trilho { flex-direction: row; overflow-x: auto; overflow-y: hidden; border-right: 0; border-bottom: 2px solid var(--linha); padding: 8px 24px 0; gap: 4px; background: var(--papel); }
+.trilho button { flex: none; flex-direction: row; align-items: baseline; gap: 8px; padding: 22px 22px 18px; border-radius: 0; border-bottom: 8px solid transparent; font: 800 40px/1 var(--display); text-transform: uppercase; color: var(--tinta-2); }
+.trilho button small { display: none; }
+.trilho button.ativo { background: none; color: var(--tinta); border-bottom-color: var(--amarelo); }
+.vitrine { background: var(--papel); padding: 0 40px 240px; }
+.vitrine section + section { margin-top: 48px; }
+.vitrine h2 { position: sticky; top: 0; z-index: 2; margin: 0 -40px; padding: 18px 40px 14px; background: var(--amarelo); font: 900 76px/1 var(--display); text-transform: uppercase; letter-spacing: 0; }
+.vitrine .sec-sub { margin: 20px 0 0; }
+.vitrine h3 { margin: 44px 0 4px; font: 800 34px var(--display); letter-spacing: .04em; color: var(--tinta-2); }
+.vitrine h2 + h3, .vitrine .sec-sub + h3 { margin-top: 28px; }
+.grade { grid-template-columns: 1fr; gap: 0; }
+.prod { flex-direction: row; align-items: center; gap: 28px; border-radius: 0; box-shadow: none; background: none; padding: 26px 0; border-bottom: 2px solid var(--linha); }
+.prod:active { transform: none; background: #fffbea; }
+.prod .foto { width: 150px; height: 150px; aspect-ratio: auto; flex: none; border-radius: 22px; }
+.prod .no-pedido { left: 8px; top: 8px; right: 8px; justify-content: center; font-size: 18px; padding: 6px 8px; }
+.prod .no-pedido svg { width: 18px; height: 18px; }
+.prod .info { padding: 0; gap: 8px; min-width: 0; }
+.item-topo { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.item-topo .nome { font: 700 34px/1.15 var(--texto); min-width: 0; }
+.item-topo .pontos { flex: 1; min-width: 40px; border-bottom: 4px dotted #c9c6bd; transform: translateY(-8px); }
+.item-topo .valor { font: 900 50px/1 var(--display); white-space: nowrap; }
+.prod .desc { font-size: 24px; -webkit-line-clamp: 2; }
+.prod > .mais { flex: none; width: 76px; height: 76px; }
+
+/* Senha: fundo amarelo, como a abertura */
+#pronto { background: var(--amarelo); color: var(--tinta); --foco: var(--tinta); }
+#pronto .senha { color: var(--tinta); font-family: var(--display); font-weight: 900; font-size: 340px; letter-spacing: 0; }
+#pronto .cima p { color: #3b3326; }
+#pronto .cima p b { color: var(--tinta); }
+.pegue { color: var(--tinta); }
+#pronto .baixo span { color: #5a4a1c; }
+#pronto .selo-prot { color: #5a4a1c; }
+.impressora::before { background: var(--tinta); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -407,7 +446,7 @@ svg { flex: none; }
         Toque para começar
       </button>
     </div>
-    <div class="selo-prot">Protótipo CriaTv · alternativa B, noite · na loja, esta tela roda a playlist da TV</div>
+    <div class="selo-prot">Protótipo CriaTv · alternativa D, quadro · na loja, esta tela roda a playlist da TV</div>
   </section>
 
   <!-- 2. Onde vai comer -->
@@ -813,7 +852,7 @@ function montarCardapio() {
   // Pular de seção é instantâneo: a rolagem suave atravessava 20 mil px e piscava o trilho.
   trilho.addEventListener('click', (e) => {
     const b = e.target.closest('[data-sec]'); if (!b) return;
-    vit.scrollTop = $('#sec-' + b.dataset.sec).offsetTop - vit.offsetTop - 8;
+    vit.scrollTop = $('#sec-' + b.dataset.sec).offsetTop - vit.offsetTop;
     ativarTrilho(+b.dataset.sec);
   });
   vit.addEventListener('scroll', () => {
@@ -834,10 +873,10 @@ function cartaoProduto(p) {
   return `<button class="prod" data-prod="${p.id}">
     <div class="foto" style="${p.img ? `background-image:url('${p.img}')` : ''}"><span class="no-pedido" data-badge="${p.id}" hidden></span></div>
     <div class="info">
-      <span class="nome">${esc(p.nb)}</span>
+      <span class="item-topo"><span class="nome">${esc(p.nb)}</span><span class="pontos" aria-hidden="true"></span><span class="valor preco">${brl(p.p)}</span></span>
       ${p.d ? `<span class="desc">${esc(p.d)}</span>` : ''}
-      <span class="rodape"><span class="valor preco">${brl(p.p)}</span><span class="mais" aria-hidden="true">${ICON.mais}</span></span>
-    </div></button>`;
+    </div>
+    <span class="mais" aria-hidden="true">${ICON.mais}</span></button>`;
 }
 function marcarQuantidades() {
   const qtd = new Map();
