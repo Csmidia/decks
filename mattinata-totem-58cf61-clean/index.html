@@ -1116,13 +1116,14 @@ function entrarDescanso() {
     else { $$('#descChamada, #descPrato').forEach((e) => e.classList.add('troca')); TIMERS.push(setTimeout(aplica, 400)); }
   };
   mostra(0);
-  const base = $('#descanso .desc-base');
-  $('#descanso').style.setProperty('--base', `${base.offsetHeight}px`);
   intervalo = setInterval(() => {
     const i = Math.floor(v.currentTime / 3.2) % itens.length;
     if (i !== atual) mostra(i);
   }, 100);
 }
+// A legenda do lanche fica logo acima do título; o título muda de altura quando o nome quebra linha.
+const blocoTitulo = $('#descanso .desc-base');
+new ResizeObserver(() => { $('#descanso').style.setProperty('--base', `${blocoTitulo.offsetHeight}px`); }).observe(blocoTitulo);
 $('#descanso').addEventListener('click', () => ir('onde'));
 
 // ---------- onde ----------
