@@ -658,6 +658,7 @@ function ir(id) {
   fecharCamada(); fecharAlerta(); limparSnack(); fecharAviso();
   if (id === 'onde') estado.voltarDeOnde = (telaAtual === 'pedido' || telaAtual === 'cardapio') ? telaAtual : null;
   $$('.tela').forEach((t) => { t.hidden = t.id !== id; });
+  $$(`#${id} .corpo-rolagem`).forEach((el) => { el.scrollTop = 0; });
   telaAtual = id;
   const topo = $(`#${id} [data-topo-passos]`);
   if (topo) topo.innerHTML = topoComPassos(PASSO_DA_TELA[id]);
@@ -720,6 +721,7 @@ function dialogo({ icone, titulo, texto, principal, onPrincipal, perigo, onPerig
 const VITRINE_DESCANSO = ['Big Mattinata', 'Italiano Com Cebola', 'Gourmet Espetáculo', 'Açaí com Guaraná no Copo 550 ml', 'Pavê Torta Alemã'];
 function entrarDescanso() {
   estado.carrinho = []; estado.nome = ''; estado.onde = 'Comer aqui';
+  estado.novo = true; // o cardápio volta ao topo quando aparecer (tela escondida não aceita scrollTop)
   const box = $('#descFotos');
   $$('img.f', box).forEach((i) => i.remove());
   const itens = VITRINE_DESCANSO.map(PROD_POR_NOME).filter((p) => p && p.img);
@@ -748,6 +750,11 @@ $('#ondeVoltar').addEventListener('click', () => ir(estado.voltarDeOnde || 'desc
 let cardapioMontado = false;
 function renderCardapio() {
   if (!cardapioMontado) montarCardapio();
+  if (estado.novo) {
+    estado.novo = false;
+    $('#vitrine').scrollTop = 0; $('#trilho').scrollTop = 0;
+    ativarTrilho(0);
+  }
   atualizarBarra();
   marcarQuantidades();
 }
