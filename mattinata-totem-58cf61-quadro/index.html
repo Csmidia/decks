@@ -105,14 +105,15 @@ svg { flex: none; }
 .btn-fantasma { height: 88px; padding: 0 34px; border-radius: 999px; border: 3px solid var(--linha); font: 600 28px var(--texto); color: var(--tinta-2); background: var(--papel); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
 .btn-fantasma svg { width: 34px; height: 34px; }
 .btn-perigo { border-color: #f2c4bf; color: var(--erro); }
-.btn-ajuda { height: 88px; padding: 0 28px; border-radius: 999px; background: var(--chao); display: inline-flex; align-items: center; gap: 12px; font: 700 28px var(--texto); color: var(--tinta); }
+.btn-ajuda { height: 88px; padding: 0 30px; border-radius: 999px; background: var(--papel); border: 2px solid var(--tinta-3); display: inline-flex; align-items: center; gap: 12px; font: 700 30px var(--texto); color: var(--tinta); white-space: nowrap; flex: none; }
 .btn-ajuda svg { width: 38px; height: 38px; color: var(--brasa-texto); }
 .passos { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
-.passos li { display: flex; align-items: center; gap: 10px; font: 600 24px var(--texto); color: var(--tinta-3); padding: 0 14px 0 6px; height: 56px; border-radius: 999px; }
+.passos li { display: flex; align-items: center; gap: 10px; font: 600 26px var(--texto); color: var(--tinta-3); padding: 0 14px 0 6px; height: 56px; border-radius: 999px; }
 .passos li span svg { width: 24px; height: 24px; }
 .passos li span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 22px var(--display); background: var(--chao); color: var(--tinta-2); }
 .passos li.feito span { background: var(--ok-claro); color: var(--ok); }
 .passos li.atual { background: var(--brasa-clara); color: var(--tinta); }
+.passos li:not(.atual) .lbl { display: none; }
 .passos li.atual span { background: var(--brasa-escura); color: #fff; }
 
 /* Barra de ações de baixo, igual em todas as telas do pedido */
@@ -124,27 +125,27 @@ svg { flex: none; }
 #cardapio .corpo { flex: 1; display: grid; grid-template-columns: 250px 1fr; min-height: 0; }
 .trilho { background: var(--papel); border-right: 2px solid var(--linha); overflow-y: auto; padding: 24px 16px 220px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
 .trilho button { text-align: left; padding: 24px 22px; border-radius: 24px; font: 700 27px/1.15 var(--texto); color: var(--tinta-2); display: flex; flex-direction: column; gap: 6px; }
-.trilho button small { font: 500 21px var(--texto); color: var(--tinta-2); }
+.trilho button small { display: none; }
 .trilho button.ativo { background: var(--brasa-escura); color: #fff; }
 .trilho button.ativo small { color: #ffe3d9; }
 .vitrine { overflow-y: auto; padding: 32px 36px 240px; min-width: 0; }
 .vitrine section + section { margin-top: 104px; }
 .vitrine h2 { margin: 0; font: 800 60px/1 var(--display); letter-spacing: -0.02em; }
-.vitrine .sec-sub { margin: 14px 0 0; font-size: 26px; color: var(--tinta-2); }
+.vitrine .sec-sub { margin: 14px 0 0; font-size: 28px; color: var(--tinta-2); }
 .vitrine h3 { margin: 56px 0 20px; font: 700 24px var(--texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
 .vitrine h2 + h3, .vitrine .sec-sub + h3 { margin-top: 32px; }
-.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .prod { background: var(--papel); border-radius: 32px; overflow: hidden; text-align: left; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(32,33,37,.07); transition: transform .12s; min-width: 0; }
 .prod:active { transform: scale(.97); }
 .prod .foto { aspect-ratio: 4/3; background: var(--chao) center/cover no-repeat; position: relative; }
-.prod .no-pedido { position: absolute; left: 16px; top: 16px; background: var(--tinta); color: #fff; font: 700 22px var(--texto); padding: 10px 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
+.prod .no-pedido { position: absolute; left: 12px; top: 12px; background: var(--tinta); color: #fff; font: 700 24px var(--texto); padding: 8px 16px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
 .prod .no-pedido svg { width: 24px; height: 24px; color: var(--maionese); }
-.prod .info { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-.prod .nome { font: 700 31px/1.15 var(--texto); }
-.prod .desc { font-size: 23px; line-height: 1.3; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.prod .rodape { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
-.prod .valor { font: 800 36px var(--display); }
-.prod .mais { width: 72px; height: 72px; border-radius: 50%; background: var(--brasa); color: #fff; display: grid; place-items: center; }
+.prod .info { padding: 18px 18px 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.prod .nome { font: 700 27px/1.18 var(--texto); }
+.prod .desc { font-size: 26px; line-height: 1.3; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prod .rodape { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-top: 8px; }
+.prod .valor { font: 800 29px var(--display); }
+.prod .mais { width: 58px; height: 58px; flex: none; border-radius: 50%; background: var(--brasa); color: #fff; display: grid; place-items: center; }
 .prod .mais svg { width: 36px; height: 36px; }
 
 /* Barra do carrinho */
@@ -169,8 +170,11 @@ svg { flex: none; }
 .folha.firme { animation: chacoalha .35s; }
 @keyframes sobe { from { transform: translateY(60%); } }
 .folha .rolagem { overflow-y: auto; flex: 1; min-height: 0; }
-.folha .capa { height: 520px; background: var(--chao) center/cover no-repeat; position: relative; }
-.folha .capa.baixa { height: 420px; background-size: auto 100%; }
+.folha .capa { height: 520px; background: var(--chao) var(--foto) center/cover no-repeat; position: relative; overflow: hidden; }
+.folha .capa.baixa { height: 440px; background: var(--noite); }
+.folha .capa.baixa::before { content: ""; position: absolute; inset: -60px; background: var(--foto) center/cover; filter: blur(36px) brightness(.7); }
+.folha .capa.baixa::after { content: ""; position: absolute; inset: 24px 0; background: var(--foto) center/contain no-repeat; }
+.folha .capa .fechar { z-index: 2; }
 .folha .fechar { position: absolute; top: 32px; right: 32px; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
 .folha .fechar svg { width: 44px; height: 44px; }
 .folha .cab { padding: 40px 56px 16px; display: flex; flex-direction: column; gap: 14px; }
@@ -180,7 +184,7 @@ svg { flex: none; }
 .grupo { padding: 28px 56px 8px; border-top: 2px solid var(--linha); margin-top: 24px; }
 .grupo-cab { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
 .grupo-cab b { font: 700 32px/1.2 var(--texto); }
-.regra { flex: none; font: 700 22px var(--texto); padding: 8px 16px; border-radius: 999px; background: var(--chao); color: var(--tinta-2); letter-spacing: .02em; display: inline-flex; align-items: center; gap: 6px; }
+.regra { flex: none; font: 700 24px var(--texto); padding: 8px 16px; border-radius: 999px; background: var(--chao); color: var(--tinta-2); letter-spacing: .02em; display: inline-flex; align-items: center; gap: 6px; }
 .regra svg { width: 22px; height: 22px; }
 .regra.obrig { background: var(--tinta); color: #fff; }
 .regra.ok { background: var(--ok-claro); color: #13703a; }
@@ -188,7 +192,8 @@ svg { flex: none; }
 .grupo.falta .regra.obrig { background: var(--brasa-escura); }
 .regra.cheio { animation: chacoalha .35s; }
 .grupo-cab .tit { display: flex; flex-direction: column; gap: 6px; }
-.grupo-cab .dica { font: 500 24px var(--texto); color: var(--tinta-2); }
+.grupo-cab .dica { font: 500 26px var(--texto); color: var(--tinta-2); }
+.aviso-troca { margin: 0 0 16px; padding: 16px 22px; border-radius: 18px; background: var(--brasa-clara); color: var(--tinta); font: 600 26px var(--texto); }
 .op .mais-op { margin-left: auto; width: 56px; height: 56px; border-radius: 50%; background: var(--chao); display: grid; place-items: center; flex: none; }
 .op .mais-op svg { width: 30px; height: 30px; }
 .op .add + .mais-op { margin-left: 16px; }
@@ -242,9 +247,9 @@ svg { flex: none; }
 .linha .mini { width: 150px; height: 150px; border-radius: 24px; background: var(--chao) center/cover; }
 .linha .meio { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
 .linha .meio b { font: 700 31px/1.2 var(--texto); }
-.linha .meio span { font-size: 23px; color: var(--tinta-2); line-height: 1.35; }
+.linha .meio span { font-size: 26px; color: var(--tinta-2); line-height: 1.35; }
 .linha .meio .preco { font: 800 32px var(--display); color: var(--tinta); }
-.linha .meio .alterar { font: 700 23px var(--texto); color: var(--brasa-texto); display: inline-flex; gap: 8px; align-items: center; }
+.linha .meio .alterar { font: 700 26px var(--texto); color: var(--brasa-texto); display: inline-flex; gap: 8px; align-items: center; }
 .linha .meio .alterar svg { width: 24px; height: 24px; }
 .linha .passo button { width: 88px; height: 88px; }
 .linha .passo output { min-width: 52px; font-size: 36px; }
@@ -252,7 +257,7 @@ svg { flex: none; }
 .vazio svg { width: 96px; height: 96px; color: var(--tinta-3); }
 .vazio b { font: 800 48px var(--display); }
 .vazio p { margin: 0; font-size: 28px; color: var(--tinta-2); }
-.oferta { display: grid; grid-template-columns: 170px 1fr auto; gap: 28px; align-items: center; padding: 28px; border-radius: 36px; background: #fff8dc; border: 3px dashed var(--maionese); }
+.oferta { margin-top: auto; display: grid; grid-template-columns: 170px 1fr auto; gap: 28px; align-items: center; padding: 28px; border-radius: 36px; background: #fff8dc; border: 3px dashed var(--maionese); }
 .oferta .mini { width: 170px; height: 170px; border-radius: 24px; background: var(--chao) center/cover; }
 .oferta b { display: block; font: 800 38px/1.1 var(--display); margin: 6px 0; }
 .oferta > div > span { font-size: 25px; color: var(--tinta-2); }
@@ -279,7 +284,7 @@ svg { flex: none; }
 .recap { background: var(--papel); border-radius: 32px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 27px; }
 .recap .lin { display: flex; justify-content: space-between; gap: 20px; }
 .recap .lin span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.recap .quem { color: var(--tinta-2); font-size: 24px; padding-bottom: 8px; border-bottom: 2px solid var(--linha); margin-bottom: 4px; }
+.recap .quem { color: var(--tinta-2); font-size: 26px; padding-bottom: 8px; border-bottom: 2px solid var(--linha); margin-bottom: 4px; }
 .formas { display: grid; gap: 28px; }
 .forma { display: grid; grid-template-columns: 160px 1fr; gap: 36px; align-items: center; padding: 40px 44px; border-radius: 40px; background: var(--papel); border: 4px solid var(--linha); text-align: left; }
 .forma:active { border-color: var(--brasa); }
@@ -418,7 +423,7 @@ svg { flex: none; }
 .trilho { flex-direction: row; flex-wrap: wrap; overflow: visible; border-right: 0; border-bottom: 2px solid var(--linha); padding: 8px 24px 0; gap: 0 4px; background: var(--papel); }
 .trilho button { flex: none; flex-direction: row; align-items: baseline; gap: 8px; padding: 18px 18px 14px; min-height: 88px; border-radius: 0; border-bottom: 8px solid transparent; font: 800 40px/1 var(--display); text-transform: uppercase; color: var(--tinta-2); }
 .trilho button small { display: none; }
-.trilho button.ativo { background: none; color: var(--tinta); border-bottom-color: var(--amarelo); }
+.trilho button.ativo { background: var(--tinta); color: var(--amarelo); border-bottom-color: var(--tinta); border-radius: 12px 12px 0 0; }
 .vitrine { background: var(--papel); padding: 0 40px 240px; }
 .vitrine section + section { margin-top: 48px; }
 .vitrine h2 { margin: 0 -40px; padding: 18px 40px 14px; background: var(--amarelo); font: 900 76px/1 var(--display); text-transform: uppercase; letter-spacing: 0; }
@@ -436,7 +441,11 @@ svg { flex: none; }
 .item-topo .nome { font: 700 34px/1.15 var(--texto); min-width: 0; }
 .item-topo .pontos { flex: 1; min-width: 40px; border-bottom: 4px dotted #c9c6bd; transform: translateY(-8px); }
 .item-topo .valor { font: 900 50px/1 var(--display); white-space: nowrap; }
-.prod .desc { font-size: 24px; -webkit-line-clamp: 2; }
+.prod .desc { font-size: 26px; -webkit-line-clamp: 2; }
+.prod .no-pedido .np { display: none; }
+.relogio .bolinha { background: var(--tinta); }
+.maquina .cartao { background: var(--amarelo); }
+.maquina .cartao::before { background: var(--tinta); }
 .prod > .mais { flex: none; width: 76px; height: 76px; }
 
 /* Senha: fundo amarelo, como a abertura */
@@ -571,8 +580,8 @@ svg { flex: none; }
       </div>
     </div>
     <div class="rodape-acao">
-      <button class="btn-fantasma" data-ir="nome">Voltar</button>
-      <button class="btn-fantasma btn-perigo" data-cancelar style="flex:1">Cancelar pedido</button>
+      <button class="btn-fantasma" data-ir="nome" style="flex:1">Voltar</button>
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar pedido</button>
     </div>
   </section>
 
@@ -681,7 +690,7 @@ const GRAFIA = [
   [/\bItalinos\b/gi, 'Italianos'], [/\bacais\b/gi, 'açaís'], [/\bacai\b/gi, 'açaí'], [/\b(açaís?) p\b/gi, '$1 P'],
   [/Cheesebu(r)?guer/gi, 'Cheeseburger'], [/Eggcheesebuger/gi, 'Eggcheeseburger'], [/\bHamurgue\b/gi, 'Hambúrguer'], [/\bHamburguer\b/gi, 'Hambúrguer'],
   [/GOSTOSAO/gi, 'Gostosão'], [/Promocões/gi, 'Promoções'], [/\bGuarana\b/gi, 'Guaraná'], [/\bCcoa\b/gi, 'Coca'], [/\bColca\b/gi, 'Coca'],
-  [/\bMinerinho\b/gi, 'Mineirinho'], [/\bfilet\b/gi, 'filé'], [/\bmaça\b/gi, 'maçã'], [/\boregano\b/gi, 'orégano'], [/\bá parte\b/gi, 'à parte'],
+  [/\bMinerinho\b/gi, 'Mineirinho'], [/\bfilet\b/gi, 'filé'], [/\bmaça\b/gi, 'maçã'], [/\boregano\b/gi, 'orégano'], [/(^|\s)á parte/gi, '$1à parte'],
   [/\b100m\b\.?/g, '100 ml'], [/(\d)ml\b/g, '$1 ml'], [/(\+ ?\d+ )refrigerante\b/gi, '$1refrigerantes'], [/\s+\)/g, ')'], [/\)\)/g, ')'],
 ];
 const grafia = (t) => GRAFIA.reduce((a, [r, n]) => a.replace(r, n), t || '');
@@ -692,6 +701,7 @@ function frase(t) {
   return (t || '').trim().split(' ').map((w, i) => {
     const base = w.toLowerCase().replace(/[^a-zà-ú-]/g, '');
     if (PROPRIOS.has(base) || PROPRIOS.has(base.split('-')[0])) return w.charAt(0).toUpperCase() + w.slice(1).toLowerCase();
+    if (i > 0 && /^[pmg]$/i.test(w)) return w.toUpperCase();
     return i === 0 ? w.charAt(0).toUpperCase() + w.slice(1).toLowerCase() : w.toLowerCase();
   }).join(' ');
 }
@@ -783,7 +793,7 @@ function ir(id) {
 }
 function topoComPassos(atual) {
   return `<img class="logo" src="https://cdn.neemo.com.br/uploads/settings_webdelivery/logo/2894/32_logo.png" alt="Mattinata">
-    <ol class="passos" aria-label="Etapas do pedido">${PASSOS.map((n, i) => `<li class="${i < atual ? 'feito' : i === atual ? 'atual' : ''}" ${i === atual ? 'aria-current="step"' : ''}><span>${i < atual ? ICON.ok : i + 1}</span>${n}</li>`).join('')}</ol>
+    <ol class="passos" aria-label="Etapas do pedido">${PASSOS.map((n, i) => `<li class="${i < atual ? 'feito' : i === atual ? 'atual' : ''}" ${i === atual ? 'aria-current="step"' : ''} aria-label="${n}"><span>${i < atual ? ICON.ok : i + 1}</span><span class="lbl">${n}</span></li>`).join('')}</ol>
     <div class="esp"></div>
     <button class="btn-ajuda${estado.ajuda ? ' chamado' : ''}" data-ajuda>${rotuloAjuda()}</button>`;
 }
@@ -796,7 +806,7 @@ document.addEventListener('click', (e) => {
 });
 
 // ---------- ajuda e cancelamento ----------
-const rotuloAjuda = () => estado.ajuda ? `${ICON.sino}Atendente a caminho` : `${ICON.ajuda}Ajuda`;
+const rotuloAjuda = () => estado.ajuda ? `${ICON.sino}A caminho` : `${ICON.ajuda}Ajuda`;
 function atualizarAjuda() { $$('[data-ajuda]').forEach((b) => { b.innerHTML = rotuloAjuda(); b.classList.toggle('chamado', !!estado.ajuda); }); }
 function chamarAtendente() {
   if (estado.ajuda) return dialogo({
@@ -905,7 +915,7 @@ function montarCardapio() {
   vit.innerHTML = MENU.map((s, i) => `
     <section id="sec-${i}" data-secao="${i}">
       <h2>${esc(s.nome)}</h2>
-      ${s.destaque ? '<p class="sec-sub">O italiano, os sanduíches da casa e a maionese temperada.</p>' : ''}
+      ${s.destaque ? '<p class="sec-sub">Toque num lanche para escolher. O italiano, os sanduíches da casa e a maionese temperada estão aqui.</p>' : ''}
       ${s.subs.map((sub) => `
         ${s.subs.length > 1 ? `<h3>${esc(bonito(sub.t))}</h3>` : '<div style="height:24px"></div>'}
         <div class="grade">${sub.items.map(cartaoProduto).join('')}</div>`).join('')}
@@ -923,6 +933,7 @@ function montarCardapio() {
     ativarTrilho(atual);
   }, { passive: true });
   vit.addEventListener('click', (e) => {
+    const r = e.target.closest('[data-rapido]'); if (r) return adicionarRapido(+r.dataset.rapido);
     const c = e.target.closest('[data-prod]'); if (c) abrirProduto(+c.dataset.prod);
   });
 }
@@ -937,7 +948,13 @@ function cartaoProduto(p) {
       <span class="item-topo"><span class="nome">${esc(p.nb)}</span><span class="pontos" aria-hidden="true"></span><span class="valor preco">${brl(p.p)}</span></span>
       ${p.d ? `<span class="desc">${esc(p.d)}</span>` : ''}
     </div>
-    <span class="mais" aria-hidden="true">${ICON.mais}</span></button>`;
+    <span class="mais" ${rapido(p) ? `data-rapido="${p.id}" role="button" aria-label="Adicionar ${esc(p.nb)}"` : 'aria-hidden="true"'}>${ICON.mais}</span></button>`;
+}
+// Sem escolha obrigatória (batata, coxinha, doces): o "+" põe no pedido na hora.
+const rapido = (p) => p.g.every((g) => g.min === 0);
+function adicionarRapido(id) {
+  const p = PRODUTOS.get(id);
+  adicionar({ id: p.id, nome: p.nb, img: p.img, base: p.p, ops: [], obs: '', q: 1, sel: p.g.map((g) => g.o.map(() => 0)) });
 }
 function marcarQuantidades() {
   const qtd = new Map();
@@ -945,7 +962,7 @@ function marcarQuantidades() {
   $$('[data-badge]').forEach((el) => {
     const q = qtd.get(+el.dataset.badge);
     el.hidden = !q;
-    if (q) el.innerHTML = `${ICON.ok}${q} no pedido`;
+    if (q) el.innerHTML = `${ICON.ok}<span class="nq">${q}</span><span class="np"> no pedido</span>`;
   });
 }
 const opsVisiveis = (l) => l.ops.filter((o) => !RECUSA.test(o.n));
@@ -984,11 +1001,12 @@ function abrirProduto(id, edicao = null) {
   let q = linhaEd ? linhaEd.q : 1;
   $('#camada').innerHTML = `<div class="veu" id="veu"><div class="folha" role="dialog" aria-modal="true" aria-label="${esc(p.nb)}">
     <div class="rolagem">
-      <div class="capa${p.alta ? '' : ' baixa'}" style="${p.img ? `background-image:url('${p.img}')` : ''}"><button class="fechar" id="fechar" aria-label="Fechar">${ICON.x}</button></div>
+      <div class="capa${p.alta ? '' : ' baixa'}" style="${p.img ? `--foto:url('${p.img}')` : ''}"><button class="fechar" id="fechar" aria-label="Fechar">${ICON.x}</button></div>
       <div class="cab"><h2>${esc(p.nb)}</h2>${p.d ? `<p>${esc(p.d)}</p>` : ''}<span class="preco">${brl(p.p)}</span></div>
       ${p.g.map((g, gi) => `
         <div class="grupo" data-g="${gi}">
           <div class="grupo-cab"><span class="tit"><b>${esc(frase(g.t))}</b>${g.tipo === 'qtd' ? '<span class="dica">Pode repetir: toque de novo para somar mais um</span>' : ''}</span><span class="regra" data-regra="${gi}"></span></div>
+          ${g.tipo === 'qtd' ? `<div class="aviso-troca" data-aviso="${gi}" role="status" hidden></div>` : ''}
           <div class="opcoes">${g.o.map((o, oi) => g.tipo !== 'qtd' ? `
             <button class="op" data-g="${gi}" data-o="${oi}">
               <span class="marca ${g.tipo === 'unico' ? 'radio' : 'check'}">${ICON.ok}</span>
@@ -1094,7 +1112,10 @@ function abrirProduto(id, edicao = null) {
       // Grupo cheio: troca a última escolha pela nova, em vez de travar.
       const ult = hist[gi].pop();
       if (ult === oi) { hist[gi].push(ult); return cheio(); }
-      s[ult] -= 1; s[oi] += 1; hist[gi].push(oi); cheio();
+      s[ult] -= 1; s[oi] += 1; hist[gi].push(oi);
+      const av = $(`[data-aviso="${gi}"]`, veu);
+      av.textContent = `Trocamos ${frase(g.o[ult].n)} por ${frase(g.o[oi].n)}. Para tirar, use o −.`;
+      av.hidden = false; clearTimeout(av._t); av._t = setTimeout(() => { av.hidden = true; }, 4000);
     }
     pintar();
     if (g.min > 0 && antes < g.min && soma(gi) >= g.min) proximoQueFalta(gi);
@@ -1122,11 +1143,12 @@ function abrirProduto(id, edicao = null) {
 }
 function sugestoes(p) {
   const t = `${p.nb} ${p.d}`.toLowerCase();
+  if (/\+|^trio|compre \d/.test(p.nb.toLowerCase())) return [];
   const out = [];
   ['cebola', 'tomate', 'alface', 'bacon', 'ovo', 'catupiry', 'orégano'].forEach((x) => {
     if (new RegExp(`(^|[^a-zà-ú])${x}`).test(t) && !t.includes(`sem ${x}`)) out.push(`Sem ${x}`);
   });
-  if (/sanduíche|hambúrguer|burger|pão|italiano|misto|quente|esfiha|crepe/.test(t)) out.push('Cortar ao meio');
+  if (/sanduíche|hambúrguer|burger|pão|misto|quente/.test(t)) out.push('Cortar ao meio');
   if (/suco|vitamina|refrigerante|guaraná|coca/.test(t)) out.push('Sem gelo');
   return out.slice(0, 6);
 }
@@ -1153,7 +1175,7 @@ function renderPedido() {
           <div class="meio">
             <b>${esc(l.nome)}</b>
             ${opsVisiveis(l).length ? `<span>${opsVisiveis(l).map((o) => esc(o.n)).join(' · ')}</span>` : ''}
-            ${l.obs ? `<span>Obs.: ${esc(l.obs)}</span>` : ''}
+            ${l.obs ? `<span>${esc(l.obs)}</span>` : ''}
             <span class="preco">${brl(totalLinha(l))}</span>
             ${PRODUTOS.get(l.id)?.g.length ? `<span class="alterar">${ICON.lapis}Alterar</span>` : ''}
           </div>
@@ -1318,9 +1340,9 @@ function mostrarPronto() {
     <div class="c">${esc(estado.nome || '')}${estado.nome ? ' · ' : ''}${esc(estado.onde.toUpperCase())}</div>
     <hr>
     ${estado.carrinho.map((l) => `
-      <div class="lin"><span>${l.q}x ${esc(l.nome)}</span><span>${brl(totalLinha(l))}</span></div>
+      <div class="lin"><span>${l.q}× ${esc(l.nome)}</span><span>${brl(totalLinha(l))}</span></div>
       ${opsVisiveis(l).map((o) => `<span class="det">${esc(o.n)}${o.p ? ' +' + brl(o.p) : ''}</span>`).join('')}
-      ${l.obs ? `<span class="det">Obs.: ${esc(l.obs)}</span>` : ''}`).join('')}
+      ${l.obs ? `<span class="det">${esc(l.obs)}</span>` : ''}`).join('')}
     <hr>
     <div class="lin g"><span>TOTAL</span><span>${brl(valor)}</span></div>
     <div class="lin"><span>Pago com</span><span>${estado.pagamento}</span></div>
