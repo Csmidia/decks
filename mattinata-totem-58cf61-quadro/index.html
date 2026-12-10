@@ -439,7 +439,7 @@ svg { flex: none; }
       <div class="desc-prato" id="descPrato"></div>
     </div>
     <div class="desc-base">
-      <h1>Peça seu italiano.<br><em>Retire no balcão.</em></h1>
+      <h1><span id="descChamada">Peça seu italiano.</span><br><em>Retire no balcão.</em></h1>
       <p>Do italiano à famosa maionese temperada: escolha aqui, pague no Pix ou no cartão e acompanhe sua senha na TV.</p>
       <button class="toque" id="btnComecar">
         <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 9.5a2 2 0 1 1 4 0V12"/><path d="M17 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L3.6 15.6a1.8 1.8 0 0 1 2.7-2.4L9 15.5V11"/></svg>
@@ -794,13 +794,14 @@ function dialogo({ icone, titulo, texto, principal, onPrincipal, perigo, onPerig
 }
 
 // ---------- descanso ----------
-const VITRINE_DESCANSO = ['Big Mattinata', 'Italiano Com Cebola', 'Gourmet Espetáculo', 'Açaí com Guaraná no Copo 550 ml', 'Pavê Torta Alemã'];
+// A chamada acompanha a foto: "Peça seu italiano" só aparece com a foto do italiano.
+const VITRINE_DESCANSO = [['Italiano Com Cebola', 'italiano'], ['Big Mattinata', 'Big Mattinata'], ['Gourmet Espetáculo', 'Gourmet'], ['Açaí com Guaraná no Copo 550 ml', 'açaí'], ['Pavê Torta Alemã', 'pavê']];
 function entrarDescanso() {
   estado.carrinho = []; estado.nome = ''; estado.onde = 'Comer aqui';
   estado.novo = true; // o cardápio volta ao topo quando aparecer (tela escondida não aceita scrollTop)
   const box = $('#descFotos');
   $$('img.f', box).forEach((i) => i.remove());
-  const itens = VITRINE_DESCANSO.map(PROD_POR_NOME).filter((p) => p && p.img);
+  const itens = VITRINE_DESCANSO.map(([n, curto]) => { const p = PROD_POR_NOME(n); return p && p.img ? { ...p, curto } : null; }).filter(Boolean);
   itens.forEach((p) => { const im = new Image(); im.className = 'f'; im.src = p.img; im.alt = ''; box.insertBefore(im, box.firstChild); });
   const imgs = $$('img.f', box).reverse();
   let i = 0;
@@ -808,6 +809,7 @@ function entrarDescanso() {
     imgs.forEach((im, k) => im.classList.toggle('on', k === i));
     const p = itens[i];
     $('#descPrato').innerHTML = `<b>${esc(p.nb)}</b><span class="preco">${brl(p.p)}</span>`;
+    $('#descChamada').textContent = `Peça seu ${p.curto}.`;
     i = (i + 1) % imgs.length;
   };
   mostra();
