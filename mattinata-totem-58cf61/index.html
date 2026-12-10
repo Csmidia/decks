@@ -66,9 +66,14 @@ svg { flex: none; }
 /* ---------- Descanso ---------- */
 #descanso { background: var(--noite); color: #fff; cursor: pointer; }
 .desc-fotos { position: relative; flex: 1; overflow: hidden; }
-.desc-fotos img.f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 7s linear; }
-.desc-fotos img.f.on { opacity: .9; transform: scale(1); }
-.desc-fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,.15) 0%, rgba(23,19,15,0) 35%, rgba(23,19,15,.92) 88%, var(--noite) 100%); }
+.desc-fotos .f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 7s linear; }
+.desc-fotos .f.on { opacity: .9; transform: scale(1); }
+.desc-fotos video.f { transform: none; transition: none; background: var(--noite); }
+.desc-fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,.45) 0%, rgba(23,19,15,0) 16%, rgba(23,19,15,0) 36%, rgba(23,19,15,.78) 58%, rgba(23,19,15,.94) 100%); }
+#descanso .desc-fotos { position: absolute; inset: 0; z-index: 0; }
+#descanso .desc-fotos .f.on { opacity: 1; }
+#descanso .desc-base { position: relative; z-index: 2; margin-top: auto; }
+#descanso .desc-prato { bottom: calc(var(--base, 760px) + 4px); }
 .desc-marca { position: absolute; top: 64px; left: 64px; z-index: 2; display: flex; align-items: center; gap: 24px; }
 .desc-marca img { width: 120px; height: 120px; border-radius: 28px; object-fit: cover; background: #fff; }
 .desc-marca span { font: 600 30px/1.2 var(--texto); background: rgba(23,19,15,.62); padding: 10px 22px; border-radius: 999px; }
@@ -81,6 +86,7 @@ svg { flex: none; }
 .desc-base h1 { margin: 0; font: 800 120px/0.94 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
 .desc-base h1 em { font-style: normal; color: var(--brasa); }
 .desc-base p { margin: 0; font-size: 34px; line-height: 1.35; color: #d8d3cc; max-width: 860px; text-wrap: pretty; }
+.toque-dica { align-self: center; margin-top: -16px; font: 500 26px var(--texto); color: #cfc7bd; }
 .toque { align-self: stretch; height: 150px; border-radius: 999px; background: var(--brasa); color: #fff; font: 700 50px var(--texto); display: flex; align-items: center; justify-content: center; gap: 24px; animation: pulsar 2.4s ease-in-out infinite; }
 @keyframes pulsar { 0%,100% { box-shadow: 0 0 0 0 rgba(255,58,1,.55); } 50% { box-shadow: 0 0 0 26px rgba(255,58,1,0); } }
 
@@ -388,12 +394,13 @@ svg { flex: none; }
 #palco.estreito .desc-marca { top: 36px; left: 36px; }
 #palco.estreito .desc-marca img { width: 88px; height: 88px; }
 #palco.estreito .desc-marca span { font-size: 24px; }
-#palco.estreito .desc-prato { left: 36px; bottom: 24px; }
+#palco.estreito .desc-prato { left: 36px; }
 #palco.estreito .desc-prato b { font-size: 34px; }
 #palco.estreito .desc-base { padding: 28px 36px 56px; gap: 24px; }
 #palco.estreito .desc-base h1 { font-size: 78px; }
 #palco.estreito .desc-base p { font-size: 26px; }
 #palco.estreito .toque { height: 120px; font-size: 38px; }
+#palco.estreito .toque-dica { font-size: 22px; margin-top: -10px; }
 #palco.estreito #onde { padding: 72px 36px 48px; gap: 36px; }
 #palco.estreito .titulo-grande { font-size: 60px; }
 #palco.estreito .titulo-medio { font-size: 48px; }
@@ -517,6 +524,7 @@ svg { flex: none; }
   <!-- 1. Descanso -->
   <section class="tela" id="descanso" aria-label="Toque para começar">
     <div class="desc-fotos" id="descFotos">
+      <video class="f on" id="descVideo" src="abertura.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
       <div class="desc-marca"><img id="logo1" src="https://cdn.neemo.com.br/uploads/settings_webdelivery/logo/2894/32_logo.png" alt="Mattinata"><span>Icaraí · Niterói</span></div>
       <div class="desc-prato" id="descPrato"></div>
     </div>
@@ -527,6 +535,7 @@ svg { flex: none; }
         <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 9.5a2 2 0 1 1 4 0V12"/><path d="M17 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L3.6 15.6a1.8 1.8 0 0 1 2.7-2.4L9 15.5V11"/></svg>
         Toque para começar
       </button>
+      <span class="toque-dica">ou toque em qualquer lugar da tela</span>
     </div>
     <div class="selo-prot">Protótipo CriaTv · na loja, esta tela roda a playlist da TV</div>
   </section>
@@ -839,6 +848,7 @@ const PASSOS = ['Pedido', 'Nome', 'Pagamento', 'Senha'];
 const PASSO_DA_TELA = { pedido: 0, nome: 1, pagamento: 2, pix: 2, cartao: 2, falha: 2 };
 function ir(id) {
   limparTimers();
+  if (id !== 'descanso') $('#descVideo').pause();
   fecharCamada(); fecharAlerta(); limparSnack(); fecharAviso();
   if (id !== 'pedido') estado.carrinho = ativos();
   if (id === 'onde') estado.voltarDeOnde = (telaAtual === 'pedido' || telaAtual === 'cardapio') ? telaAtual : null;
@@ -923,15 +933,16 @@ function entrarDescanso() {
   estado.carrinho = []; estado.nome = ''; estado.onde = 'Comer aqui'; estado.ajuda = false;
   atualizarAjuda();
   estado.novo = true; // o cardápio volta ao topo quando aparecer (tela escondida não aceita scrollTop)
-  const box = $('#descFotos');
-  $$('img.f', box).forEach((i) => i.remove());
-  const itens = VITRINE_DESCANSO.map(([n, curto]) => { const p = PROD_POR_NOME(n); return p && p.img ? { ...p, curto } : null; }).filter(Boolean);
-  itens.forEach((p) => { const im = new Image(); im.className = 'f'; im.src = p.img; im.alt = ''; box.insertBefore(im, box.firstChild); });
-  const imgs = $$('img.f', box).reverse();
-  let i = 0;
-  // O texto apaga, troca no meio da transição da foto e volta: nunca mostra o nome de um lanche com a foto de outro.
-  const mostra = (primeira) => {
-    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+  // O vídeo (abertura.mp4) mostra os lanches nesta ordem, 3,2 s cada, com fusão de 0,8 s.
+  // O texto apaga no começo da fusão e volta com o lanche novo: nunca mostra o nome de um com a foto de outro.
+  const itens = VITRINE_DESCANSO.map(([n, curto]) => { const p = PROD_POR_NOME(n); return p ? { ...p, curto } : null; }).filter(Boolean);
+  const v = $('#descVideo');
+  try { v.currentTime = 0; } catch (e) { /* vídeo ainda carregando */ }
+  v.play().catch(() => {});
+  let atual = -1;
+  const mostra = (i) => {
+    const primeira = atual === -1;
+    atual = i;
     const p = itens[i];
     const aplica = () => {
       $('#descPrato').innerHTML = `<b>${esc(p.nb)}</b><span class="preco">${brl(p.p)}</span>`;
@@ -939,11 +950,15 @@ function entrarDescanso() {
       $$('#descChamada, #descPrato').forEach((e) => e.classList.remove('troca'));
     };
     if (primeira) aplica();
-    else { $$('#descChamada, #descPrato').forEach((e) => e.classList.add('troca')); TIMERS.push(setTimeout(aplica, 450)); }
-    i = (i + 1) % imgs.length;
+    else { $$('#descChamada, #descPrato').forEach((e) => e.classList.add('troca')); TIMERS.push(setTimeout(aplica, 400)); }
   };
-  mostra(true);
-  intervalo = setInterval(mostra, 4500);
+  mostra(0);
+  const base = $('#descanso .desc-base');
+  $('#descanso').style.setProperty('--base', `${base.offsetHeight}px`);
+  intervalo = setInterval(() => {
+    const i = Math.floor(v.currentTime / 3.2) % itens.length;
+    if (i !== atual) mostra(i);
+  }, 100);
 }
 $('#descanso').addEventListener('click', () => ir('onde'));
 
