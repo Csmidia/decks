@@ -1,0 +1,1234 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Totem Mattinata Guiado</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Alternativa guiada do totem da Mattinata: o cardápio abre em categorias grandes, uma de cada vez.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Totem de autoatendimento · Mattinata (guiado)">
+<meta property="og:description" content="Alternativa guiada do totem da Mattinata: o cardápio abre em categorias grandes, uma de cada vez.">
+<meta property="og:url" content="https://deck.criatv.com/mattinata-totem-58cf61-guiado/">
+<meta property="og:image" content="https://deck.criatv.com/mattinata-totem-58cf61-guiado/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17130f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Totem em retrato, 1080×1920 lógicos, escalado pra caber na tela.
+   Tema único de propósito: é um aparelho físico com a marca da loja.
+   Controles de sair, voltar e cancelar ficam na barra de baixo (alcance). */
+:root {
+  --brasa: #ff3a01;        /* laranja da marca (cardápio online) */
+  --brasa-escura: #c42c00; /* laranja com texto branco pequeno (≥4.5:1) */
+  --brasa-texto: #c42c00;  /* texto laranja pequeno sobre claro */
+  --brasa-clara: #ffe3d9;
+  --maionese: #f4c430;     /* a famosa maionese temperada */
+  --tinta: #202125;
+  --tinta-2: #5b5d68;
+  --tinta-3: #6c6e78;
+  --papel: #ffffff;
+  --chao: #f2f1ef;
+  --linha: #e3e2df;
+  --noite: #17130f;
+  --ok: #1f9d55;
+  --ok-claro: #def5e7;
+  --erro: #c4281c;
+  --erro-claro: #fde7e4;
+  --foco: #202125;
+  --teclado: #dcdbd8;
+  --display: "Bricolage Grotesque", "Arial Narrow", system-ui, sans-serif;
+  --texto: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { background: var(--noite); color: var(--tinta); font-family: var(--texto); overflow: hidden; -webkit-tap-highlight-color: transparent; user-select: none; }
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 4px solid var(--foco); outline-offset: 4px; }
+#descanso, #pronto { --foco: var(--maionese); }
+::selection { background: var(--brasa-clara); color: var(--tinta); }
+input, textarea { caret-color: var(--brasa); }
+* { scrollbar-width: thin; scrollbar-color: var(--linha) transparent; }
+img { display: block; max-width: 100%; }
+svg { flex: none; }
+
+#palco { position: absolute; left: 50%; top: 50%; width: 1080px; height: 1920px; transform-origin: center center; background: var(--chao); overflow: hidden; box-shadow: 0 0 0 10px #000, 0 30px 80px rgba(0,0,0,.6); border-radius: 18px; }
+.tela { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.preco { font-variant-numeric: tabular-nums; }
+
+/* ---------- Descanso ---------- */
+#descanso { background: var(--noite); color: #fff; cursor: pointer; }
+.desc-fotos { position: relative; flex: 1; overflow: hidden; }
+.desc-fotos img.f { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.08); transition: opacity 1.2s ease, transform 7s linear; }
+.desc-fotos img.f.on { opacity: .9; transform: scale(1); }
+.desc-fotos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,.15) 0%, rgba(23,19,15,0) 35%, rgba(23,19,15,.92) 88%, var(--noite) 100%); }
+.desc-marca { position: absolute; top: 64px; left: 64px; z-index: 2; display: flex; align-items: center; gap: 24px; }
+.desc-marca img { width: 120px; height: 120px; border-radius: 28px; object-fit: cover; background: #fff; }
+.desc-marca span { font: 600 30px/1.2 var(--texto); opacity: .9; }
+.desc-prato { position: absolute; left: 64px; bottom: 40px; z-index: 2; font: 600 30px var(--texto); display: flex; gap: 16px; align-items: baseline; }
+.desc-prato b { font: 800 44px var(--display); }
+.desc-prato .preco { color: var(--maionese); font-weight: 700; }
+.desc-base { padding: 40px 64px 90px; display: flex; flex-direction: column; gap: 40px; }
+.desc-base h1 { margin: 0; font: 800 120px/0.94 var(--display); letter-spacing: -0.03em; text-wrap: balance; }
+.desc-base h1 em { font-style: normal; color: var(--brasa); }
+.desc-base p { margin: 0; font-size: 34px; line-height: 1.35; color: #d8d3cc; max-width: 860px; }
+.toque { align-self: stretch; height: 150px; border-radius: 999px; background: var(--brasa); color: #fff; font: 700 50px var(--texto); display: flex; align-items: center; justify-content: center; gap: 24px; animation: pulsar 2.4s ease-in-out infinite; }
+@keyframes pulsar { 0%,100% { box-shadow: 0 0 0 0 rgba(255,58,1,.55); } 50% { box-shadow: 0 0 0 26px rgba(255,58,1,0); } }
+
+/* ---------- Onde comer ---------- */
+#onde { background: var(--papel); padding: 120px 72px 80px; gap: 56px; }
+.titulo-grande { margin: 0; font: 800 88px/1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.titulo-medio { margin: 0; font: 800 64px/1 var(--display); letter-spacing: -0.02em; }
+.sub { margin: 0; font-size: 34px; color: var(--tinta-2); }
+.onde-ops { flex: 1; display: grid; grid-template-rows: 1fr 1fr; gap: 40px; }
+.onde-op { border-radius: 40px; border: 4px solid var(--linha); background: var(--chao); display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-end; padding: 56px; gap: 12px; text-align: left; position: relative; overflow: hidden; transition: transform .12s, border-color .12s; }
+.onde-op:active { transform: scale(.98); border-color: var(--brasa); }
+.onde-op b { font: 800 76px var(--display); }
+.onde-op span { font-size: 32px; color: var(--tinta-2); }
+.onde-op svg { position: absolute; top: 48px; right: 56px; width: 210px; height: 210px; color: var(--brasa); }
+
+/* ---------- Topo comum ---------- */
+.topo { height: 150px; flex: none; background: var(--papel); border-bottom: 2px solid var(--linha); display: flex; align-items: center; gap: 24px; padding: 0 40px; }
+.topo img.logo { width: 88px; height: 88px; border-radius: 22px; object-fit: cover; }
+.onde-chip { display: inline-flex; align-items: center; gap: 12px; height: 88px; padding: 0 30px; border-radius: 999px; background: var(--chao); font: 600 28px var(--texto); }
+.onde-chip small { color: var(--brasa-texto); font: 700 28px var(--texto); }
+.topo .esp { flex: 1; }
+.btn-fantasma { height: 88px; padding: 0 34px; border-radius: 999px; border: 3px solid var(--linha); font: 600 28px var(--texto); color: var(--tinta-2); background: var(--papel); white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 12px; }
+.btn-fantasma svg { width: 34px; height: 34px; }
+.btn-perigo { border-color: #f2c4bf; color: var(--erro); }
+.btn-ajuda { height: 88px; padding: 0 28px; border-radius: 999px; background: var(--chao); display: inline-flex; align-items: center; gap: 12px; font: 700 28px var(--texto); color: var(--tinta); }
+.btn-ajuda svg { width: 38px; height: 38px; color: var(--brasa-texto); }
+.passos { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; align-items: center; }
+.passos li { display: flex; align-items: center; gap: 10px; font: 600 24px var(--texto); color: var(--tinta-3); padding: 0 14px 0 6px; height: 56px; border-radius: 999px; }
+.passos li span svg { width: 24px; height: 24px; }
+.passos li span { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font: 800 22px var(--display); background: var(--chao); color: var(--tinta-2); }
+.passos li.feito span { background: var(--ok-claro); color: var(--ok); }
+.passos li.atual { background: var(--brasa-clara); color: var(--tinta); }
+.passos li.atual span { background: var(--brasa-escura); color: #fff; }
+
+/* Barra de ações de baixo, igual em todas as telas do pedido */
+.rodape-acao { flex: none; padding: 28px 48px 48px; background: var(--papel); border-top: 2px solid var(--linha); display: flex; gap: 20px; align-items: stretch; }
+.rodape-acao .btn-fantasma { height: 140px; padding: 0 30px; }
+.rodape-acao .btn-principal { height: 140px; font-size: 40px; }
+
+/* ---------- Cardápio ---------- */
+#cardapio .corpo { flex: 1; display: grid; grid-template-columns: 250px 1fr; min-height: 0; }
+.trilho { background: var(--papel); border-right: 2px solid var(--linha); overflow-y: auto; padding: 24px 16px 220px; display: flex; flex-direction: column; gap: 10px; scrollbar-width: none; }
+.trilho button { text-align: left; padding: 24px 22px; border-radius: 24px; font: 700 27px/1.15 var(--texto); color: var(--tinta-2); display: flex; flex-direction: column; gap: 6px; }
+.trilho button small { font: 500 21px var(--texto); color: var(--tinta-2); }
+.trilho button.ativo { background: var(--brasa-escura); color: #fff; }
+.trilho button.ativo small { color: #ffe3d9; }
+.vitrine { overflow-y: auto; padding: 32px 36px 240px; min-width: 0; }
+.vitrine section + section { margin-top: 104px; }
+.vitrine h2 { margin: 0; font: 800 60px/1 var(--display); letter-spacing: -0.02em; }
+.vitrine .sec-sub { margin: 14px 0 0; font-size: 26px; color: var(--tinta-2); }
+.vitrine h3 { margin: 56px 0 20px; font: 700 24px var(--texto); letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.vitrine h2 + h3, .vitrine .sec-sub + h3 { margin-top: 32px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.prod { background: var(--papel); border-radius: 32px; overflow: hidden; text-align: left; display: flex; flex-direction: column; box-shadow: 0 2px 10px rgba(32,33,37,.07); transition: transform .12s; min-width: 0; }
+.prod:active { transform: scale(.97); }
+.prod .foto { aspect-ratio: 4/3; background: var(--chao) center/cover no-repeat; position: relative; }
+.prod .no-pedido { position: absolute; left: 16px; top: 16px; background: var(--tinta); color: #fff; font: 700 22px var(--texto); padding: 10px 18px; border-radius: 999px; display: inline-flex; align-items: center; gap: 8px; }
+.prod .no-pedido svg { width: 24px; height: 24px; color: var(--maionese); }
+.prod .info { padding: 22px 24px 26px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.prod .nome { font: 700 31px/1.15 var(--texto); }
+.prod .desc { font-size: 23px; line-height: 1.3; color: var(--tinta-2); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.prod .rodape { margin-top: auto; display: flex; align-items: center; justify-content: space-between; padding-top: 8px; }
+.prod .valor { font: 800 36px var(--display); }
+.prod .mais { width: 72px; height: 72px; border-radius: 50%; background: var(--brasa); color: #fff; display: grid; place-items: center; }
+.prod .mais svg { width: 36px; height: 36px; }
+
+/* Barra do carrinho */
+.barra { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 36px 40px; background: linear-gradient(180deg, rgba(242,241,239,0) 0%, var(--chao) 30%); display: flex; gap: 20px; }
+.barra .btn-fantasma { height: 140px; padding: 0 30px; }
+#btnVerPedido { flex: 1; height: 140px; border-radius: 36px; background: var(--tinta); color: #fff; display: flex; align-items: center; padding: 0 40px; gap: 24px; font: 700 34px var(--texto); transition: opacity .2s; }
+#btnVerPedido[disabled] { opacity: .35; cursor: default; }
+.barra .conta { width: 72px; height: 72px; border-radius: 50%; background: var(--brasa); display: grid; place-items: center; font: 800 34px var(--display); }
+.barra .total { margin-left: auto; font: 800 44px var(--display); }
+.barra.pulo #btnVerPedido { animation: pulo .35s ease; }
+@keyframes pulo { 40% { transform: scale(1.03); } }
+
+/* ---------- Camadas: folha (20), diálogo (40), aviso rápido (50) ---------- */
+#camada, #alerta, #snack { position: absolute; inset: 0; pointer-events: none; }
+#camada { z-index: 20; } #alerta { z-index: 40; } #snack { z-index: 50; }
+#camada > *, #alerta > *, #snack > * { pointer-events: auto; }
+.veu { position: absolute; inset: 0; background: rgba(23,19,15,.55); display: flex; align-items: flex-end; animation: aparece .2s ease; }
+.veu.centro { align-items: center; justify-content: center; }
+@keyframes aparece { from { opacity: 0; } }
+.folha { width: 100%; max-height: 92%; background: var(--papel); border-radius: 48px 48px 0 0; display: flex; flex-direction: column; animation: sobe .28s cubic-bezier(.16,1,.3,1); overflow: hidden; }
+.folha.firme { animation: chacoalha .35s; }
+@keyframes sobe { from { transform: translateY(60%); } }
+.folha .rolagem { overflow-y: auto; flex: 1; min-height: 0; }
+.folha .capa { height: 520px; background: var(--chao) center/cover no-repeat; position: relative; }
+.folha .fechar { position: absolute; top: 32px; right: 32px; width: 96px; height: 96px; border-radius: 50%; background: rgba(255,255,255,.95); display: grid; place-items: center; box-shadow: 0 4px 20px rgba(0,0,0,.15); }
+.folha .fechar svg { width: 44px; height: 44px; }
+.folha .cab { padding: 40px 56px 16px; display: flex; flex-direction: column; gap: 14px; }
+.folha .cab h2 { margin: 0; font: 800 64px/1 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.folha .cab p { margin: 0; font-size: 30px; line-height: 1.35; color: var(--tinta-2); }
+.folha .cab .preco { font: 800 44px var(--display); color: var(--brasa-texto); }
+.grupo { padding: 28px 56px 8px; border-top: 2px solid var(--linha); margin-top: 24px; }
+.grupo-cab { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+.grupo-cab b { font: 700 32px/1.2 var(--texto); }
+.regra { flex: none; font: 700 22px var(--texto); padding: 8px 16px; border-radius: 999px; background: var(--chao); color: var(--tinta-2); letter-spacing: .02em; display: inline-flex; align-items: center; gap: 6px; }
+.regra svg { width: 22px; height: 22px; }
+.regra.obrig { background: var(--tinta); color: #fff; }
+.regra.ok { background: var(--ok-claro); color: #13703a; }
+.grupo.falta { animation: chacoalha .4s; }
+.grupo.falta .regra.obrig { background: var(--brasa-escura); }
+.regra.cheio { animation: chacoalha .35s; }
+@keyframes chacoalha { 25% { transform: translateX(-12px); } 75% { transform: translateX(12px); } }
+.opcoes { display: flex; flex-direction: column; gap: 14px; }
+.op { display: flex; align-items: center; gap: 24px; padding: 24px 28px; min-height: 96px; border-radius: 24px; border: 3px solid var(--linha); text-align: left; font: 500 29px var(--texto); background: var(--papel); }
+.op .marca { flex: none; width: 48px; height: 48px; border: 3px solid var(--tinta-3); display: grid; place-items: center; }
+.op .marca.radio { border-radius: 50%; }
+.op .marca.check { border-radius: 12px; }
+.op .marca svg { width: 30px; height: 30px; opacity: 0; color: #fff; }
+.op.sel { border-color: var(--brasa); background: #fff7f4; }
+.op.sel .marca { background: var(--brasa); border-color: var(--brasa); }
+.op.sel .marca svg { opacity: 1; }
+.op .add { margin-left: auto; color: var(--tinta-2); font-weight: 600; white-space: nowrap; }
+.op[aria-disabled="true"] { opacity: .4; }
+/* Grupo de quantidade (combo): a mesma opção pode repetir */
+.op-linha { display: flex; }
+.op-linha .op { flex: 1; min-width: 0; }
+.op .marca .n { display: none; font: 800 28px var(--display); color: #fff; }
+.op.varios .marca .n { display: block; }
+.op.varios .marca svg { display: none; }
+.op-menos { flex: none; width: 0; padding: 0; overflow: hidden; border-radius: 24px; border: 0 solid var(--linha); background: var(--papel); display: grid; place-items: center; transition: width .18s cubic-bezier(.16,1,.3,1); }
+.op-menos svg { width: 40px; height: 40px; }
+.op-linha.tem .op-menos { width: 104px; margin-left: 12px; border-width: 3px; }
+.obs { padding: 28px 56px 40px; border-top: 2px solid var(--linha); margin-top: 24px; display: flex; flex-direction: column; gap: 16px; }
+.obs label { font: 700 32px var(--texto); }
+.obs textarea { font: 400 28px var(--texto); padding: 22px 26px; border-radius: 24px; border: 3px solid var(--linha); resize: none; height: 130px; user-select: text; }
+.folha .acoes { flex: none; padding: 28px 40px 44px; border-top: 2px solid var(--linha); display: flex; gap: 18px; align-items: center; background: var(--papel); }
+.folha .acoes .btn-fantasma { height: 112px; padding: 0 26px; }
+.folha .acoes .btn-principal { height: 112px; font-size: 32px; }
+.passo { display: flex; align-items: center; gap: 6px; background: var(--chao); border-radius: 999px; padding: 8px; flex: none; }
+.passo button { width: 96px; height: 96px; border-radius: 50%; background: var(--papel); display: grid; place-items: center; }
+.passo button svg { width: 40px; height: 40px; }
+.passo button[disabled] { opacity: .35; }
+.passo output { min-width: 60px; text-align: center; font: 800 44px var(--display); }
+.btn-principal { flex: 1; height: 120px; border-radius: 999px; background: var(--brasa); color: #fff; font: 700 36px var(--texto); display: flex; align-items: center; justify-content: center; gap: 16px; padding: 0 32px; min-width: 0; white-space: nowrap; }
+.btn-principal:active:not([disabled]) { background: var(--brasa-escura); }
+.btn-principal.espera { background: var(--tinta-3); font-size: 28px; }
+.btn-principal[disabled] { opacity: .4; cursor: default; }
+.falta-txt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+/* ---------- Pedido ---------- */
+.corpo-rolagem { flex: 1; overflow-y: auto; padding: 48px 56px 40px; display: flex; flex-direction: column; gap: 32px; min-height: 0; }
+.cab-pedido { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.linhas { display: flex; flex-direction: column; background: var(--papel); border-radius: 36px; overflow: hidden; }
+.linha { display: grid; grid-template-columns: 1fr auto; gap: 24px; padding: 24px 28px; align-items: center; }
+.linha + .linha { border-top: 2px solid var(--linha); }
+.linha .editar { display: grid; grid-template-columns: 150px 1fr; gap: 28px; align-items: center; text-align: left; min-width: 0; border-radius: 24px; padding: 4px; }
+.linha .mini { width: 150px; height: 150px; border-radius: 24px; background: var(--chao) center/cover; }
+.linha .meio { min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.linha .meio b { font: 700 31px/1.2 var(--texto); }
+.linha .meio span { font-size: 23px; color: var(--tinta-2); line-height: 1.35; }
+.linha .meio .preco { font: 800 32px var(--display); color: var(--tinta); }
+.linha .meio .alterar { font: 700 23px var(--texto); color: var(--brasa-texto); display: inline-flex; gap: 8px; align-items: center; }
+.linha .meio .alterar svg { width: 24px; height: 24px; }
+.linha .passo button { width: 88px; height: 88px; }
+.linha .passo output { min-width: 52px; font-size: 36px; }
+.vazio { background: var(--papel); border-radius: 36px; padding: 72px 48px; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.vazio svg { width: 96px; height: 96px; color: var(--tinta-3); }
+.vazio b { font: 800 48px var(--display); }
+.vazio p { margin: 0; font-size: 28px; color: var(--tinta-2); }
+.oferta { display: grid; grid-template-columns: 170px 1fr auto; gap: 28px; align-items: center; padding: 28px; border-radius: 36px; background: #fff8dc; border: 3px dashed var(--maionese); }
+.oferta .mini { width: 170px; height: 170px; border-radius: 24px; background: var(--chao) center/cover; }
+.oferta b { display: block; font: 800 38px/1.1 var(--display); margin: 6px 0; }
+.oferta > div > span { font-size: 25px; color: var(--tinta-2); }
+.oferta button { height: 96px; padding: 0 36px; border-radius: 999px; background: var(--tinta); color: #fff; font: 700 28px var(--texto); white-space: nowrap; }
+.resumo-total { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 8px 0; border-top: 2px solid var(--linha); font: 800 56px var(--display); }
+
+/* ---------- Nome ---------- */
+.campo-nome { font: 700 64px var(--display); padding: 36px 44px; border-radius: 32px; border: 4px solid var(--linha); background: var(--papel); width: 100%; user-select: text; }
+.campo-nome:focus { border-color: var(--brasa); outline: none; }
+.teclado { margin: auto -32px 0; display: flex; flex-direction: column; gap: 10px; background: var(--teclado); padding: 18px; border-radius: 32px; }
+.teclado .fila { display: flex; gap: 8px; }
+.teclado button { flex: 1; min-width: 0; height: 104px; border-radius: 18px; background: var(--papel); font: 600 38px var(--texto); box-shadow: 0 2px 3px rgba(32,33,37,.22); }
+.teclado button:active { transform: translateY(3px); box-shadow: none; }
+.teclado button.larga { flex: 6; font-size: 30px; }
+.teclado button.media { flex: 2; font-size: 28px; }
+
+/* ---------- Pagamento ---------- */
+.recap { background: var(--papel); border-radius: 32px; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; font-size: 27px; }
+.recap .lin { display: flex; justify-content: space-between; gap: 20px; }
+.recap .lin span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.recap .quem { color: var(--tinta-2); font-size: 24px; padding-bottom: 8px; border-bottom: 2px solid var(--linha); margin-bottom: 4px; }
+.formas { display: grid; gap: 28px; }
+.forma { display: grid; grid-template-columns: 160px 1fr; gap: 36px; align-items: center; padding: 40px 44px; border-radius: 40px; background: var(--papel); border: 4px solid var(--linha); text-align: left; }
+.forma:active { border-color: var(--brasa); }
+.forma .ic { width: 160px; height: 160px; border-radius: 36px; background: var(--brasa-clara); display: grid; place-items: center; color: var(--brasa); }
+.forma .ic svg { width: 96px; height: 96px; }
+.forma b { display: block; font: 800 60px var(--display); margin-bottom: 8px; color: var(--tinta); }
+.forma .txt { font-size: 29px; color: var(--tinta-2); line-height: 1.3; }
+.total-pagar { display: flex; justify-content: space-between; align-items: baseline; padding: 0 8px; }
+.total-pagar span { font-size: 32px; color: var(--tinta-2); }
+.total-pagar b { font: 800 84px var(--display); }
+
+/* Pix, cartão e falha */
+.aguardo { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; padding: 48px 72px; text-align: center; background: var(--papel); position: relative; min-height: 0; }
+.aguardo h2 { margin: 0; font: 800 72px/1.02 var(--display); letter-spacing: -0.02em; text-wrap: balance; }
+.aguardo p { margin: 0; font-size: 32px; color: var(--tinta-2); max-width: 820px; line-height: 1.35; }
+.qr { padding: 32px; border-radius: 40px; background: #fff; border: 4px solid var(--linha); position: relative; }
+.qr canvas { width: 520px; height: 520px; image-rendering: pixelated; display: block; }
+.qr .exemplo { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%) rotate(-8deg); background: var(--maionese); font: 800 30px var(--display); padding: 10px 24px; border-radius: 12px; }
+.valor-grande { font: 800 96px var(--display); }
+.relogio { font: 700 30px var(--texto); color: var(--tinta-2); display: flex; gap: 14px; align-items: center; }
+.relogio .bolinha { width: 18px; height: 18px; border-radius: 50%; background: var(--brasa); animation: pisca 1s infinite; }
+@keyframes pisca { 50% { opacity: .2; } }
+.maquina { width: 380px; height: 560px; border-radius: 56px; background: #2a2b31; position: relative; box-shadow: inset 0 -12px 0 #1a1b1f, 0 30px 60px rgba(0,0,0,.2); display: flex; flex-direction: column; align-items: center; padding-top: 48px; }
+.maquina .visor { width: 290px; height: 250px; padding: 20px; border-radius: 22px; background: #e9f4ff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--tinta); }
+.maquina .visor small { font: 600 22px var(--texto); color: var(--tinta-2); }
+.maquina .visor b { font: 800 50px var(--display); }
+.maquina .visor .st { font: 700 22px var(--texto); color: var(--brasa-texto); }
+.maquina .nfc { margin-top: 56px; width: 130px; height: 130px; border-radius: 50%; border: 6px solid #5f616b; display: grid; place-items: center; color: #8b8d97; }
+.maquina .nfc svg { width: 70px; height: 70px; }
+.maquina .cartao { position: absolute; width: 300px; height: 190px; border-radius: 22px; background: linear-gradient(135deg, var(--brasa) 0%, #ff8a3d 100%); right: -170px; top: 300px; transform: rotate(-14deg); box-shadow: 0 20px 40px rgba(0,0,0,.25); animation: aproxima 2.6s ease-in-out infinite; }
+.maquina .cartao::before { content: ""; position: absolute; left: 34px; top: 60px; width: 64px; height: 48px; border-radius: 8px; background: var(--maionese); }
+@keyframes aproxima { 0%,100% { transform: translate(0,0) rotate(-14deg); } 50% { transform: translate(-90px,40px) rotate(-6deg); } }
+.status-ic { width: 200px; height: 200px; border-radius: 50%; background: var(--erro); display: grid; place-items: center; color: #fff; animation: cresce .4s cubic-bezier(.16,1,.3,1); }
+.status-ic svg { width: 120px; height: 120px; }
+@keyframes cresce { from { transform: scale(.3); opacity: 0; } }
+/* Atalho de demonstração: fora do fluxo, no canto */
+.demo-canto { position: absolute; right: 28px; bottom: 28px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.demo-canto > button { font: 600 22px var(--texto); color: var(--tinta-3); border: 2px dashed var(--linha); border-radius: 999px; padding: 14px 24px; background: var(--papel); }
+.demo-canto .menu { display: flex; flex-direction: column; gap: 8px; background: var(--papel); border: 2px solid var(--linha); border-radius: 24px; padding: 12px; box-shadow: 0 12px 30px rgba(32,33,37,.12); }
+.demo-canto .menu button { font: 600 24px var(--texto); padding: 18px 24px; border-radius: 16px; text-align: left; background: var(--chao); }
+
+/* ---------- Pronto ---------- */
+#pronto { background: var(--noite); color: #fff; }
+#pronto .cima { padding: 96px 72px 0; display: flex; flex-direction: column; gap: 22px; align-items: center; text-align: center; }
+.aprovado-pilula { display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px 14px 16px; border-radius: 999px; background: var(--ok); color: #fff; font: 700 30px var(--texto); animation: cresce .4s cubic-bezier(.16,1,.3,1); }
+.aprovado-pilula svg { width: 44px; height: 44px; padding: 6px; border-radius: 50%; background: rgba(255,255,255,.2); }
+#pronto .senha { font: 800 280px/0.9 var(--display); letter-spacing: -0.04em; color: #fff; animation: cresce .5s .15s cubic-bezier(.16,1,.3,1) both; }
+#pronto .cima p { margin: 0; font-size: 34px; color: #d8d3cc; max-width: 820px; line-height: 1.35; text-wrap: balance; }
+#pronto .cima p b { color: #fff; }
+.impressora { margin: 40px auto 0; width: 640px; flex: 1; position: relative; min-height: 0; }
+.impressora::before { content: ""; position: absolute; left: -30px; right: -30px; top: 0; height: 46px; border-radius: 24px; background: #2c2620; box-shadow: inset 0 -10px 0 #0e0b08; z-index: 2; }
+.cupom { position: absolute; left: 20px; right: 20px; top: 22px; background: #fbfaf6; color: #1b1b1b; font: 500 23px/1.4 var(--mono); padding: 56px 40px 50px; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); animation: imprime 2.8s steps(28) forwards; max-height: calc(100% - 40px); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, #000 85%, transparent); mask-image: linear-gradient(180deg, #000 85%, transparent); }
+@keyframes imprime { from { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); } }
+.cupom .c { text-align: center; }
+.cupom .g { font-size: 30px; font-weight: 800; }
+.cupom .senha-c { font-size: 74px; font-weight: 800; text-align: center; letter-spacing: .05em; margin: 10px 0; }
+.cupom hr { border: 0; border-top: 2px dashed #999; margin: 16px 0; }
+.cupom .lin { display: flex; justify-content: space-between; gap: 16px; }
+.cupom .lin span:first-child { min-width: 0; }
+.cupom .det { display: block; padding-left: 28px; color: #555; font-size: 20px; }
+.cupom .aviso { text-align: center; font-weight: 800; margin-top: 14px; }
+.pegue { display: flex; align-items: center; justify-content: center; gap: 16px; padding: 24px 72px 0; font: 700 32px var(--texto); color: var(--maionese); }
+.pegue svg { width: 48px; height: 48px; animation: desce 1.4s ease-in-out infinite; }
+@keyframes desce { 50% { transform: translateY(10px); } }
+#pronto .baixo { padding: 24px 72px 56px; display: flex; gap: 24px; align-items: center; }
+#pronto .baixo .btn-principal { height: 130px; }
+#pronto .baixo span { font-size: 26px; color: #b0a89e; white-space: nowrap; }
+
+/* Diálogos */
+.alerta { background: var(--papel); border-radius: 48px; width: 840px; padding: 64px; display: flex; flex-direction: column; gap: 28px; text-align: center; align-items: center; animation: cresce .25s cubic-bezier(.16,1,.3,1); }
+.alerta .ic-alerta { width: 120px; height: 120px; border-radius: 50%; background: var(--brasa-clara); color: var(--brasa-texto); display: grid; place-items: center; }
+.alerta .ic-alerta svg { width: 64px; height: 64px; }
+.alerta h2 { margin: 0; font: 800 60px/1.05 var(--display); text-wrap: balance; }
+.alerta p { margin: 0; font-size: 31px; line-height: 1.35; color: var(--tinta-2); }
+.alerta .btn-principal { width: 100%; flex: none; height: 128px; }
+.alerta .btn-fantasma { width: 100%; height: 112px; font-size: 30px; }
+
+/* Aviso rápido com desfazer */
+.aviso-rapido { position: absolute; left: 48px; right: 48px; bottom: 230px; background: var(--tinta); color: #fff; border-radius: 32px; padding: 20px 20px 20px 36px; display: flex; align-items: center; gap: 20px; font: 600 29px var(--texto); box-shadow: 0 16px 40px rgba(0,0,0,.25); animation: sobe .25s cubic-bezier(.16,1,.3,1); }
+.aviso-rapido span { flex: 1; min-width: 0; }
+.aviso-rapido button { height: 96px; padding: 0 32px; border-radius: 999px; background: var(--maionese); color: var(--tinta); font: 700 28px var(--texto); }
+
+.selo-prot { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font: 600 18px var(--texto); color: var(--tinta-3); z-index: 30; pointer-events: none; white-space: nowrap; }
+#descanso .selo-prot, #pronto .selo-prot { color: #b0a89e; }
+
+
+/* ===== Alternativa C · Guiado: o cardápio abre em categorias grandes, uma de cada vez ===== */
+#cardapio .corpo { grid-template-columns: 1fr; }
+.trilho { display: none; }
+.vitrine { padding: 40px 40px 240px; }
+.home h2 { margin: 0 0 12px; font: 800 80px/1 var(--display); letter-spacing: -0.02em; }
+.home p { margin: 0 0 36px; font-size: 30px; color: var(--tinta-2); }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.tile { position: relative; border-radius: 36px; overflow: hidden; height: 360px; text-align: left; background: var(--noite); color: #fff; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; padding: 30px; transition: transform .12s; }
+.tile:active { transform: scale(.97); }
+.tile.larga { grid-column: span 2; height: 460px; }
+.tile .tfoto { position: absolute; inset: 0; background: var(--noite) center/cover no-repeat; }
+.tile .tfoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,19,15,0) 35%, rgba(23,19,15,.88) 100%); }
+.tile .tnome { position: relative; font: 800 50px/1 var(--display); letter-spacing: -0.01em; text-wrap: balance; }
+.tile.larga .tnome { font-size: 68px; }
+.tile .tn { position: relative; font: 600 25px var(--texto); color: #eae2d8; display: inline-flex; align-items: center; gap: 10px; }
+.tile .tn svg { width: 28px; height: 28px; }
+.voltar-cat { height: 96px; padding: 0 32px 0 22px; border-radius: 999px; background: var(--papel); border: 3px solid var(--linha); font: 700 29px var(--texto); display: inline-flex; align-items: center; gap: 12px; margin-bottom: 28px; }
+.voltar-cat svg { width: 36px; height: 36px; }
+.vitrine section + section { margin-top: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+</style>
+</head>
+<body>
+<div id="palco">
+
+  <!-- 1. Descanso -->
+  <section class="tela" id="descanso" aria-label="Toque para começar">
+    <div class="desc-fotos" id="descFotos">
+      <div class="desc-marca"><img id="logo1" src="https://cdn.neemo.com.br/uploads/settings_webdelivery/logo/2894/32_logo.png" alt="Mattinata"><span>Icaraí · Niterói</span></div>
+      <div class="desc-prato" id="descPrato"></div>
+    </div>
+    <div class="desc-base">
+      <h1>Peça seu italiano.<br><em>Retire no balcão.</em></h1>
+      <p>Do italiano à famosa maionese temperada: escolha aqui, pague no Pix ou no cartão e acompanhe sua senha na TV.</p>
+      <button class="toque" id="btnComecar">
+        <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 1 1 4 0v6"/><path d="M13 9.5a2 2 0 1 1 4 0V12"/><path d="M17 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-1a7 7 0 0 1-5.6-2.8L3.6 15.6a1.8 1.8 0 0 1 2.7-2.4L9 15.5V11"/></svg>
+        Toque para começar
+      </button>
+    </div>
+    <div class="selo-prot">Protótipo CriaTv · alternativa C, guiado · na loja, esta tela roda a playlist da TV</div>
+  </section>
+
+  <!-- 2. Onde vai comer -->
+  <section class="tela" id="onde" hidden>
+    <div style="display:flex;flex-direction:column;gap:20px">
+      <h2 class="titulo-grande">Onde você vai comer?</h2>
+      <p class="sub">Dá para mudar depois, no seu pedido.</p>
+    </div>
+    <div class="onde-ops">
+      <button class="onde-op" data-onde="Comer aqui">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+        <b>Comer aqui</b><span>A gente chama sua senha no balcão</span>
+      </button>
+      <button class="onde-op" data-onde="Para levar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <b>Para levar</b><span>Sai embalado para viagem</span>
+      </button>
+    </div>
+    <button class="btn-fantasma" style="align-self:flex-start;height:112px" id="ondeVoltar">Voltar</button>
+  </section>
+
+  <!-- 3. Cardápio -->
+  <section class="tela" id="cardapio" hidden>
+    <header class="topo">
+      <img class="logo" src="https://cdn.neemo.com.br/uploads/settings_webdelivery/logo/2894/32_logo.png" alt="Mattinata">
+      <button class="onde-chip" data-ir="onde"><span data-onde-txt>Comer aqui</span><small>Mudar</small></button>
+      <div class="esp"></div>
+      <button class="btn-ajuda" data-ajuda></button>
+    </header>
+    <div class="corpo">
+      <nav class="trilho" id="trilho" aria-label="Seções do cardápio"></nav>
+      <main class="vitrine" id="vitrine"></main>
+    </div>
+    <div class="barra" id="barra">
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar</button>
+      <button id="btnVerPedido" disabled>
+        <span class="conta" id="barraQtd">0</span>
+        <span id="barraTxt">Escolha seu lanche</span>
+        <span class="total preco" id="barraTotal"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- 4. Pedido -->
+  <section class="tela" id="pedido" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="corpo-rolagem">
+      <div class="cab-pedido">
+        <h2 class="titulo-medio">Seu pedido</h2>
+        <button class="onde-chip" data-ir="onde"><span data-onde-txt>Comer aqui</span><small>Mudar</small></button>
+      </div>
+      <div id="linhas"></div>
+      <div id="oferta"></div>
+      <div class="resumo-total" id="pedidoTotalLinha"><span>Total</span><span class="preco" id="pedidoTotal"></span></div>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar pedido</button>
+      <button class="btn-fantasma" data-ir="cardapio">Pedir mais</button>
+      <button class="btn-principal" id="pedidoContinuar" data-ir="nome">Continuar</button>
+    </div>
+  </section>
+
+  <!-- 5. Nome -->
+  <section class="tela" id="nome" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="corpo-rolagem">
+      <h2 class="titulo-grande">Como chamamos você?</h2>
+      <p class="sub">O nome sai no comprovante e na TV junto com a sua senha.</p>
+      <input class="campo-nome" id="campoNome" maxlength="16" placeholder="Seu primeiro nome" autocomplete="off" inputmode="none" aria-label="Seu primeiro nome">
+      <div class="teclado" id="teclado"></div>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma" data-ir="pedido">Voltar</button>
+      <button class="btn-fantasma" id="btnSemNome">Só a senha</button>
+      <button class="btn-principal" id="btnNomeOk">Ir para o pagamento</button>
+    </div>
+  </section>
+
+  <!-- 6. Pagamento -->
+  <section class="tela" id="pagamento" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="corpo-rolagem">
+      <h2 class="titulo-grande">Como você quer pagar?</h2>
+      <div class="recap" id="recap"></div>
+      <div class="total-pagar"><span>Total do pedido</span><b class="preco" id="pagTotal"></b></div>
+      <div class="formas">
+        <button class="forma" data-pagar="pix">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></span>
+          <span><b>Pix</b><span class="txt">Aponte a câmera do celular para o QR code na tela.</span></span>
+        </button>
+        <button class="forma" data-pagar="cartao">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span>
+          <span><b>Cartão</b><span class="txt">Crédito ou débito, na maquininha ao lado da tela.</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma" data-ir="nome">Voltar</button>
+      <button class="btn-fantasma btn-perigo" data-cancelar style="flex:1">Cancelar pedido</button>
+    </div>
+  </section>
+
+  <!-- 7a. Pix -->
+  <section class="tela" id="pix" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="aguardo">
+      <h2>Pague com Pix</h2>
+      <p>Abra o app do seu banco, escolha pagar com Pix e aponte a câmera para o código.</p>
+      <div class="qr"><canvas id="qr" width="41" height="41"></canvas><span class="exemplo">QR de exemplo</span></div>
+      <div class="valor-grande preco" id="pixValor"></div>
+      <div class="relogio"><span class="bolinha"></span>Aguardando o pagamento · <span id="pixRelogio">5:00</span></div>
+      <div class="demo-canto" data-demo="pix"></div>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma" data-ir="pagamento" style="flex:1">Trocar forma de pagamento</button>
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar pedido</button>
+    </div>
+  </section>
+
+  <!-- 7b. Cartão -->
+  <section class="tela" id="cartao" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="aguardo">
+      <h2>Use a maquininha ao lado</h2>
+      <p>Aproxime, insira ou passe o cartão. O valor já está na maquininha.</p>
+      <div class="maquina">
+        <div class="visor"><small>Mattinata</small><b class="preco" id="maqValor"></b><span class="st">Aproxime o cartão</span></div>
+        <div class="nfc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 8.3a6 6 0 0 1 0 7.4M9.5 6a10 10 0 0 1 0 12M13 3.7a14 14 0 0 1 0 16.6"/></svg></div>
+        <div class="cartao"></div>
+      </div>
+      <div class="relogio"><span class="bolinha"></span>Aguardando o cartão · <span id="cartaoRelogio">2:00</span></div>
+      <div class="demo-canto" data-demo="cartao"></div>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma" data-ir="pagamento" style="flex:1">Trocar forma de pagamento</button>
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar pedido</button>
+    </div>
+  </section>
+
+  <!-- 7c. Pagamento não concluído -->
+  <section class="tela" id="falha" hidden>
+    <header class="topo" data-topo-passos></header>
+    <div class="aguardo">
+      <div class="status-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+      <h2 id="falhaTitulo">Pagamento não aprovado</h2>
+      <p id="falhaTexto"></p>
+      <button class="btn-principal" id="falhaDeNovo" style="flex:none;width:100%">Tentar de novo</button>
+    </div>
+    <div class="rodape-acao">
+      <button class="btn-fantasma" data-ir="pagamento" style="flex:1">Trocar forma de pagamento</button>
+      <button class="btn-fantasma btn-perigo" data-cancelar>Cancelar pedido</button>
+    </div>
+  </section>
+
+  <!-- 8. Pronto -->
+  <section class="tela" id="pronto" hidden>
+    <div class="cima">
+      <div class="aprovado-pilula"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="aprovadoTxt">Pagamento aprovado</span></div>
+      <div class="senha preco" id="senha" aria-describedby="prontoMsg">000</div>
+      <p id="prontoMsg"></p>
+    </div>
+    <div class="impressora"><div class="cupom" id="cupom"></div></div>
+    <div class="pegue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg>Pegue seu comprovante na impressora, aqui embaixo</div>
+    <div class="baixo">
+      <button class="btn-principal" id="btnNovo">Novo pedido</button>
+      <span id="prontoVolta">Volta ao início em 30 s</span>
+    </div>
+    <div class="selo-prot">Protótipo CriaTv · comprovante simulado da impressora do totem</div>
+  </section>
+
+  <div id="camada"></div>
+  <div id="alerta"></div>
+  <div id="snack"></div>
+</div>
+
+<script>
+const MENU = [{"nome":"Promoções","subs":[{"t":"Promocões de italianos","items":[{"id":1747818,"n":"3 Italianos sem catupiry + 2 refrigerante","d":"","p":41.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/1747818/photo.jpeg","g":[{"t":"Italianos","min":3,"max":3,"o":[{"n":"Italiano sem cebola","p":0},{"n":"Italiano com cebola","p":0},{"n":"Italiano de frango","p":0},{"n":"Pizza dog","p":0},{"n":"Toscano","p":0}]},{"t":"Refrigerante","min":2,"max":2,"o":[{"n":"Coca-cola","p":0},{"n":"Fanta-laranja","p":0},{"n":"Pepsi","p":0},{"n":"Sprite","p":0},{"n":"Mineirinho","p":0},{"n":"guarana","p":0},{"n":"guarana zero","p":0},{"n":"minerinho zero","p":0},{"n":"fanta uva","p":0},{"n":"ccoa zero","p":0}]}]},{"id":1747824,"n":"3 Italinos sem catupiry + 2 acais P","d":"","p":52.75,"img":"https://cdn.neemo.com.br/uploads/item/photo/1747824/photo.jpeg","g":[{"t":"Italianos","min":3,"max":3,"o":[{"n":"Italiano sem cebola","p":0},{"n":"Italiano com cebola","p":0},{"n":"Italiano de frango","p":0},{"n":"Pizza dog","p":0},{"n":"Toscano","p":0}]},{"t":"Acai p","min":2,"max":2,"o":[{"n":"banana","p":0},{"n":"morango","p":0},{"n":"tradicional","p":0}]},{"t":"Granola","min":5,"max":5,"o":[{"n":"batida","p":3.9},{"n":"separada","p":3.9}]},{"t":"Leite em pó","min":5,"max":5,"o":[{"n":"batido","p":3.5},{"n":"separado","p":3.5}]}]},{"id":1747829,"n":"5 Italianos sem catupiry + 2 refrigerante + 1 bisnaga de maionese","d":"","p":77.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/1747829/photo.jpeg","g":[{"t":"Refrigerante","min":2,"max":2,"o":[{"n":"Coca-colca","p":0},{"n":"Fanta- uva","p":0},{"n":"Fanta-laranja","p":0},{"n":"Pepsi","p":0},{"n":"Coca zero","p":0},{"n":"guarana zero","p":0},{"n":"mineirinho","p":0},{"n":"mineirinho zero","p":0},{"n":"sprite","p":0}]},{"t":"Italianos","min":5,"max":5,"o":[{"n":"Italiano sem cebola","p":0},{"n":"Italiano com cebola","p":0},{"n":"Italiano frango","p":0},{"n":"pizza dog","p":0},{"n":"Toscano","p":0}]}]},{"id":1747840,"n":"5 italianos sem cebola + 2 acai p + 1 bisnaga de maionese","d":"","p":84.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/1747840/IMG-20220801-WA0023.jpg","g":[{"t":"Italianos","min":5,"max":5,"o":[{"n":"Italiano sem cebola","p":0},{"n":"Italiano com cebola","p":0},{"n":"Italiano de frango","p":0},{"n":"Pizza dog","p":0},{"n":"Toscano","p":0}]},{"t":"2 Acais p","min":2,"max":2,"o":[{"n":"banana","p":0},{"n":"morango","p":0},{"n":"tradicional","p":0}]},{"t":"Granola","min":5,"max":5,"o":[{"n":"batido","p":3.9},{"n":"separado","p":3.9}]},{"t":"Leite em pó","min":5,"max":5,"o":[{"n":"batido","p":3.5},{"n":"separado","p":3.5}]}]},{"id":1747850,"n":"compre 8 Italianos e ganhe 1 de presente","d":"","p":71.6,"img":"https://cdn.neemo.com.br/uploads/item/photo/1747850/photo.jpeg","g":[{"t":"Italianos","min":9,"max":9,"o":[{"n":"Italianos sem cebola","p":0},{"n":"Italiano com cebola","p":0},{"n":"Italiano de frango","p":0},{"n":"Pizza dog","p":0},{"n":"Toscano","p":0}]}]}]},{"t":"PROMOÇÕES MATTINATA","items":[{"id":290539,"n":"TRIO BIG MATTINATA","d":"Big mattinata + batata frita + refrigerante.","p":39.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290539/201805301524_42626744_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0},{"n":"Hambúrguer Adicional","p":7.0}]},{"t":"Escolha seu hambúrguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]}]},{"id":290538,"n":"TRIO MATTINATA","d":"Mattinata + batata frita + refrigerante.","p":30.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290538/201805301524_42683839_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0}]}]},{"id":290535,"n":"TRIO GOSTOSAO FRANGO","d":"Gostosão de filet de frango + batata frita + refrigerante.","p":32.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290535/201805031535_42683841_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0}]},{"t":"Sanduíche","min":1,"max":1,"o":[{"n":"Gostosão De Frango","p":0},{"n":"Gostosão De Filet Mignon","p":0}]}]},{"id":290532,"n":"TRIO TROPICAL","d":"Tropical + batata frita + refrigerante.","p":30.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290532/201805031540_42683843_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0}]},{"t":"Escolha sua opção de pão","min":1,"max":1,"o":[{"n":"Pão De Forma Integral","p":0},{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Hambúrguer","p":0}]}]},{"id":290531,"n":"TRIO CHEESEBURGUER","d":"Cheeseburger + batata frita + refrigerante.","p":27.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290531/201805261518_42683845_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hambúrguer","min":1,"max":1,"o":[{"n":"Frango","p":0},{"n":"Carne Artesanal","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0},{"n":"Salada","p":4.0},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Molho Especial A Parte No Copinho","p":4.0}]}]},{"id":290529,"n":"TRIO HAMURGUE","d":"Hambúrguer + batata frita + refrigerante.","p":24.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290529/201805261519_42683847_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hambúrguer","min":1,"max":1,"o":[{"n":"Frango","p":0},{"n":"Carne Artesanal","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0},{"n":"Salada","p":4.0},{"n":"Molho Especial A Parte No Copinho","p":4.0},{"n":"Hambúrguer Adicional","p":7.0}]}]},{"id":290528,"n":"TRIO GOSTOSO","d":"Gostoso + batata frita + refrigerante.","p":34.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290528/201805261519_42683851_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Escolha sua bebida","min":1,"max":1,"o":[{"n":"Sprite","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Pepsi","p":0},{"n":"Guaraná Zero","p":0},{"n":"Guaraná","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Coca Cola","p":0}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Abacaxi","p":4.95},{"n":"Cebola","p":4.0},{"n":"Ovo","p":4.95},{"n":"Bacon","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Molho Barbecue","p":4.0},{"n":"Salada","p":4.0}]}]}]},{"t":"COMBO LINHA GOURMET","items":[{"id":290556,"n":"TRIO Gourmet Espetáculo + Batata Frita + Refrigerante ou Açaí ou Suco 330ml","d":"Sanduíche gourmet espetáculo (pão bola, queijo provolone, hambúrguer artesanal 150g, bacon, molho barbecue e salada) + batata frita + refrigerante ou açaí ou suco 330ml.","p":41.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290556/201806211220_espet_Easy-Resize.com.jpg","g":[{"t":"Bebida (refrigerante, açaí com Guaraná ou suco)","min":1,"max":1,"o":[{"n":"Coca Cola","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Guaraná","p":0},{"n":"Guaraná Zero","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Sprite","p":0},{"n":"Açaí Com Guaraná","p":0},{"n":"Suco De Abacaxi","p":0},{"n":"Suco De Laranja","p":0},{"n":"Suco De Manga","p":0},{"n":"Suco De Acerola","p":0},{"n":"Suco De Morango","p":0}]},{"t":"Só marque se for suco (não válido para açaí)","min":0,"max":1,"o":[{"n":"Sem Açúcar","p":0},{"n":"Com Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Deseja o suco batido com (não válido para açaí)","min":0,"max":1,"o":[{"n":"Leite","p":0},{"n":"Laranja","p":0},{"n":"Água","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Molho Especial a Parte","p":4.0},{"n":"Champignon","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Ovo","p":4.95}]}]},{"id":290555,"n":"TRIO Gourmet Audacioso + Batata Frita + Refrigerante ou Açaí ou Suco 330ml","d":"Sanduíche gourmet audacioso (pão bola, queijo provolone, 2 hambúrgueres artesanais de 150g cada, queijo cheddar, molho barbecue, bacon, maionese mattinata e salada) + batata frita + refrigerante ou açaí ou suco 330ml.","p":47.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290555/201806211221_audac_Easy-Resize.com.jpg","g":[{"t":"Bebida (refrigerante, açaí com Guaraná ou suco)","min":1,"max":1,"o":[{"n":"Coca Cola","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Guaraná","p":0},{"n":"Guaraná Zero","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Sprite","p":0},{"n":"Açaí Com Guaraná","p":0},{"n":"Suco De Abacaxi","p":0},{"n":"Suco De Laranja","p":0},{"n":"Suco De Manga","p":0},{"n":"Suco De Acerola","p":0},{"n":"Suco De Morango","p":0}]},{"t":"Só marque se for suco (não válido para açaí)","min":0,"max":1,"o":[{"n":"Sem Açúcar","p":0},{"n":"Com Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Deseja o suco batido com (não válido para açaí)","min":0,"max":1,"o":[{"n":"Leite","p":0},{"n":"Laranja","p":0},{"n":"Água","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Molho Especial a Parte","p":4.0},{"n":"Champignon","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Ovo","p":4.95}]}]},{"id":290554,"n":"TRIO Gourmet Magnífico + Batata Frita + Refrigerante ou Açaí ou Suco 330 ml)","d":"Sanduíche gourmet magnífico (pão bola, hambúrguer artesanal 150g, queijo cheddar, cebola caramelizada) + batata frita + refrigerante ou açaí ou suco 330 ml.","p":38.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290554/201806211222_magni_Easy-Resize.com.jpg","g":[{"t":"Bebida (refrigerante, açaí com Guaraná ou suco)","min":1,"max":1,"o":[{"n":"Coca Cola","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Guaraná","p":0},{"n":"Guaraná Zero","p":0},{"n":"Fanta Uva","p":0},{"n":"Fanta Laranja","p":0},{"n":"Sprite","p":0},{"n":"Açaí Com Guaraná","p":0},{"n":"Suco De Abacaxi","p":0},{"n":"Suco De Laranja","p":0},{"n":"Suco De Manga","p":0},{"n":"Suco De Acerola","p":0},{"n":"Suco De Morango","p":0}]},{"t":"Só marque se for suco (não válido para açaí)","min":0,"max":1,"o":[{"n":"Sem Açúcar","p":0},{"n":"Com Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Deseja o suco batido com (não válido para açaí)","min":0,"max":1,"o":[{"n":"Leite","p":0},{"n":"Laranja","p":0},{"n":"Água","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":11,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Molho Especial a Parte","p":4.0},{"n":"Champignon","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Ovo","p":4.95}]}]}]}]},{"nome":"Sanduíches","subs":[{"t":"LINHA SANDUÍCHES GOURMET","items":[{"id":290558,"n":"Gourmet Espetáculo","d":"Pão bola, queijo provolone, hambúrguer artesanal 150g, bacon, molho barbecue e salada.","p":28.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290558/201806211217_espet_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]},{"t":"Deseja extras?","min":0,"max":10,"o":[{"n":"Molho Especial à parte","p":4.0},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Cebola","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Cheddar","p":4.95}]}]},{"id":290559,"n":"Gourmet Audacioso","d":"Pão bola, queijo provolone, 2 hambúrgueres artesanais de 150g cada, queijo cheddar, molho barbecue, bacon, maionese mattinata e salada.","p":35.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290559/201806211218_audac_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]},{"t":"Deseja extras?","min":0,"max":10,"o":[{"n":"Molho Especial à parte","p":4.0},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Champignon","p":4.0},{"n":"Cebola","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Prato","p":4.95}]}]},{"id":290560,"n":"Gourmet Magnífico","d":"Pão bola, hambúrguer artesanal 150g, queijo cheddar, cebola caramelizada e champignon.","p":26.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290560/201806211216_magni_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]},{"t":"Deseja extras?","min":0,"max":10,"o":[{"n":"Molho Especial à parte","p":4.0},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Bacon Extra","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Salada","p":4.0}]}]}]},{"t":"SANDUÍCHES ESPECIAIS","items":[{"id":290552,"n":"Big Mattinata","d":"2 hambúrgueres, 2 queijos, bacon, alface, tomate e molho especial.","p":25.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290552/201805301512_42618945_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha seu hambúrguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":12,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95}]}]},{"id":290551,"n":"Mattinata","d":"Frango desfiado, queijo, alface, tomate e molho especial.","p":19.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290551/201812111425_matti_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Pão De Hambúrguer","p":0},{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":5,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95}]}]},{"id":290549,"n":"Gostosão De Filé Mignon","d":"Filé mignon, ovo, alface, tomate e molho especial.","p":38.0,"img":"https://cdn.neemo.com.br/uploads/item/photo/290549/201805301513_42618969_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":12,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95}]}]},{"id":290547,"n":"Gostosão de frango","d":"Frango, ovo, alface, tomate e molho especial.","p":21.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290547/201805301514_42618980_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho à parte no copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Pão De Hambúrguer","p":0},{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":12,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95}]}]},{"id":290545,"n":"Gostoso","d":"Lombinho de porco, ovo, bacon, queijo e molho especial.","p":23.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290545/201805261520_42618991_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho à parte no copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":12,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":1.0},{"n":"Bacon","p":4.95}]}]},{"id":290544,"n":"Fora De Série","d":"Hambúrguer, queijo, salame, alface, tomate e molho especial.","p":19.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290544/201805301516_42619002_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha seu hambúrguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":12,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95}]}]},{"id":290543,"n":"Tropical","d":"Peito de peru, abacaxi, salada e molho especial.","p":19.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290543/201805301516_42619013_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha sua opção de pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0},{"n":"Pão De Hambúrguer","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":10,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0}]}]},{"id":290542,"n":"Aquele","d":"Presunto, queijo, ovo, salada e molho especial.","p":17.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290542/201805301517_42619024_Easy-Resize.com.jpg","g":[{"t":"Quantidade de molho especial no sanduíche","min":1,"max":1,"o":[{"n":"Pouco Molho","p":0},{"n":"Médio Molho","p":0},{"n":"Muito Molho","p":0},{"n":"Molho á Parte No Copinho","p":0},{"n":"Sem Molho","p":0}]},{"t":"Escolha sua opção de pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0},{"n":"Pão De Hambúrguer","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":5,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Molho Barbecue","p":4.0},{"n":"Presunto","p":4.95},{"n":"Cebola","p":4.0}]}]},{"id":290541,"n":"Natural Saladas","d":"Atum, frango ou cenoura com ricota.","p":18.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290541/201806012226_42619035_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Atum","p":0},{"n":"Frango","p":0},{"n":"Cenoura Com Ricota","p":0}]},{"t":"Escolha sua opção de pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Salada","min":1,"max":1,"o":[{"n":"Com Alface e Tomate","p":0},{"n":"Sem Alface e Tomate","p":0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]},{"t":"Deseja extras?","min":0,"max":7,"o":[{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Ovo","p":4.95},{"n":"Champignon","p":4.0},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75}]}]}]},{"t":"SANDUÍCHES TRADICIONAIS","items":[{"id":241126,"n":"Hambúrguer","d":"Hambúrguer de carne ou frango.","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241126/201805301518_42618647_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":14,"o":[{"n":"Salada","p":4.0},{"n":"Molho Barbecue","p":4.0},{"n":"Cebola","p":4.0},{"n":"Bacon","p":4.95},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Prato","p":4.95},{"n":"Champignon","p":4.0},{"n":"Molho Especial à parte no Copinho","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241125,"n":"Cheesebuguer","d":"Hambúrguer de carne ou frango e queijo.","p":16.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241125/201805301519_42746115_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":12,"o":[{"n":"Salada","p":4.0},{"n":"Molho Barbecue","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Champignon","p":4.95},{"n":"Molho Especial A Parte No Copinho","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241124,"n":"Cheesebacon","d":"Hambúrguer de carne ou frango, queijo e bacon.","p":17.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241124/201805301519_42746124_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":12,"o":[{"n":"Salada","p":4.0},{"n":"Molho Barbecue","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Prato","p":4.95},{"n":"Queijo Provolone","p":4.95},{"n":"Champignon","p":4.0},{"n":"Molho Especial A Parte No Copinho","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241123,"n":"Eggburger","d":"Hambúrguer de carne ou frango e ovo.","p":16.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241123/201805301522_42746133_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":12,"o":[{"n":"Salada","p":4.0},{"n":"Molho Barbecue","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Prato","p":4.95},{"n":"Molho Especial A Parte No Copinho","p":7.0},{"n":"Champignon","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241122,"n":"Eggcheesebuger","d":"Hambúrguer de carne ou frango, queijo e ovo.","p":16.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241122/201805301522_42746142_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":12,"o":[{"n":"Salada","p":4.0},{"n":"Molho Barbecue","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Molho Especial a parte no copinho","p":4.0},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Prato","p":4.95},{"n":"Champignon","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241121,"n":"Eggcheesebacon","d":"Hambúrguer de carne ou frango, queijo, bacon e ovo.","p":20.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241121/201805301522_42746151_Easy-Resize.com.jpg","g":[{"t":"Escolha seu hamburguer","min":1,"max":1,"o":[{"n":"Carne Artesanal","p":0},{"n":"Frango","p":0}]},{"t":"Deseja adicionais?","min":0,"max":12,"o":[{"n":"Salada","p":4.0},{"n":"Molho Especial a Parte No Copinho","p":4.0},{"n":"Cebola","p":4.0},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer Adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Queijo Prato","p":4.95},{"n":"Champignon","p":4.0},{"n":"Molho Barbecue","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":3.0}]}]},{"id":241120,"n":"Queijo Quente","d":"Pão de forma e queijo.","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241120/201805301523_42618713_Easy-Resize.com.jpg","g":[{"t":"Escolha seu pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja adicionais?","min":0,"max":9,"o":[{"n":"Salada","p":4.0},{"n":"Bacon","p":4.95},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Hambúrguer adicional","p":7.0},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Champignon","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese A Parte Copinho 100ml","p":3.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese A Parte Copinho 100ml","p":3.0}]}]},{"id":290521,"n":"Queijo Com Banana","d":"Pão de forma, queijo e banana com canela.","p":15.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290521/201805301523_42618724_Easy-Resize.com.jpg","g":[{"t":"Escolha seu pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja adicionais?","min":0,"max":5,"o":[{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese A Parte Copinho 100ml","p":4.0}]}]},{"id":241119,"n":"Mineiro Quente","d":"","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241119/201805301523_42618735_Easy-Resize.com.jpg","g":[{"t":"Escolha seu pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja adicionais?","min":0,"max":8,"o":[{"n":"Salada","p":4.0},{"n":"Ovo","p":4.95},{"n":"Presunto","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Champignon","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese A Parte Copinho 100ml","p":3.0}]}]},{"id":241117,"n":"Misto Quente","d":"","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241117/201805301524_42618746_Easy-Resize.com.jpg","g":[{"t":"Escolha seu pão","min":1,"max":1,"o":[{"n":"Pão De Forma Normal","p":0},{"n":"Pão De Forma Integral","p":0}]},{"t":"Deseja adicionais?","min":0,"max":7,"o":[{"n":"Salada","p":4.0},{"n":"Ovo","p":4.95},{"n":"Queijo Cheddar","p":4.95},{"n":"Abacaxi","p":4.95},{"n":"Batata Frita","p":7.75},{"n":"Queijo Provolone","p":4.95},{"n":"Champignon","p":4.0}]},{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese A Parte Copinho 100ml","p":3.0}]}]}]}]},{"nome":"Italianos e salgados","subs":[{"t":"ITALIANOS","items":[{"id":241068,"n":"Italiano Com Cebola","d":"Presunto, queijo e cebola.","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241068/201803291201_42630378_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":241070,"n":"Italiano Sem Cebola","d":"Presunto e queijo.","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241070/201803291202_42630374_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295255,"n":"Italiano De Frango","d":"Frango desfiado com queijo","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295255/frango_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295256,"n":"Italiano De Calabresa","d":"Calabresa fatiada com queijo","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295256/calabresa_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295277,"n":"Italiano De Pizza","d":"Tomate com queijo e orégano","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295277/pizza_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]}]},{"t":"SALGADOS","items":[{"id":290511,"n":"Pizza Dog","d":"Salsicha picada com molho e orégano.","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290511/201804061851_mat_50_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":290513,"n":"Toscano","d":"Presunto e queijo picado com orégano.","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290513/201804061850_mat_49_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":290514,"n":"Esfiha De Carne","d":"","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290514/201804061850_mat_48_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":290517,"n":"Esfiha Mista","d":"Presunto, queijo e catupiry.","p":9.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290517/201804061843_mat_43_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":290518,"n":"Esfiha De Frango Com Catupiry","d":"","p":9.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290518/201804061843_mat_44_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295287,"n":"Coxinha","d":"","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295287/coxinha_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295288,"n":"Coxinha Com Catupiry","d":"Coxinha Com Catupiry","p":9.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295288/coxinha_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]},{"id":295290,"n":"Salsicha Mineira","d":"Salsicha com molho picante","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/295290/salsicah_Easy-Resize.com.jpg","g":[{"t":"Deseja a famosa maionese temperada Mattinata?","min":1,"max":1,"o":[{"n":"Não Quero Maionese","p":0},{"n":"Maionese à Parte Copinho 100ml","p":4.5}]}]}]}]},{"nome":"Almoço","subs":[{"t":"ALMOÇO EXECUTIVO","items":[{"id":241049,"n":"Filé De Frango","d":"Filé de frango, arroz, batata frita e salada (feijão opcional).","p":32.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241049/201803291109_mat_40_Easy-Resize.com__1_.jpg","g":[{"t":"Deseja Feijão?","min":1,"max":1,"o":[{"n":"Sim","p":0},{"n":"Não","p":0}]},{"t":"Deseja acompanhamentos?","min":0,"max":5,"o":[{"n":"Ovo","p":4.95},{"n":"Farofa","p":2.75}]}]},{"id":241050,"n":"Contra Filé","d":"Contra filé, arroz, batata frita e salada (feijão opcional).","p":35.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241050/201805031500_42966226_Easy-Resize.com.jpg","g":[{"t":"Deseja Feijão?","min":1,"max":1,"o":[{"n":"Sim","p":0},{"n":"Não","p":0}]},{"t":"Deseja acompanhamentos?","min":0,"max":5,"o":[{"n":"Ovo","p":4.95},{"n":"Farofa","p":2.75}]}]},{"id":241051,"n":"Estrogonofe De Frango","d":"Estrogonofe de frango, arroz e batata frita.","p":29.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241051/201803291117_mat_42_Easy-Resize.com.jpg","g":[{"t":"Deseja acompanhamentos?","min":0,"max":5,"o":[{"n":"Salada","p":4.0},{"n":"Ovo","p":4.95},{"n":"Feijão","p":3.0},{"n":"Farofa","p":2.5}]}]},{"id":241053,"n":"Estrogonofe De Carne","d":"Estrogonofe de carne, arroz e batata frita.","p":31.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/241053/201803291114_mat_41_Easy-Resize.com.jpg","g":[{"t":"Deseja acompanhamentos?","min":0,"max":5,"o":[{"n":"Salada","p":4.0},{"n":"Ovo","p":4.95},{"n":"Feijão","p":3.25},{"n":"Farofa","p":2.75}]}]},{"id":290561,"n":"Espetinho De Frango","d":"Espetinho de frango, farofa e batata frita.","p":23.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290561/201804071508_42782168_Easy-Resize.com.jpg","g":[{"t":"Deseja extras?","min":0,"max":3,"o":[{"n":"Ovo","p":4.95},{"n":"Arroz","p":3.25},{"n":"Feijão","p":3.25}]}]},{"id":290562,"n":"Espetinho De Carne","d":"Espetinho de carne, farofa e batata frita.","p":24.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290562/201803281259_42630776_Easy-Resize.com.jpg","g":[{"t":"Deseja extras?","min":0,"max":3,"o":[{"n":"Ovo","p":4.95},{"n":"Arroz","p":3.25},{"n":"Feijão","p":3.25}]}]}]}]},{"nome":"Crepes","subs":[{"t":"CREPES","items":[{"id":241096,"n":"Crepe De Pizza","d":"Tomate com queijo e orégano.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241096/201808011908_crepe_Easy-Resize.com.jpg","g":[]},{"id":241097,"n":"Crepe De 4 Queijos","d":"Queijo minas, prato, mussarela e catupiry, temperado com orégano.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241097/201808011908_crepe_Easy-Resize.com.jpg","g":[]},{"id":241098,"n":"Crepe Light","d":"Peito de peru, cenoura e ricota.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241098/201808011908_crepe_Easy-Resize.com.jpg","g":[]},{"id":241100,"n":"Crepe De Frango com Catupiry","d":"Frango desfiado com catupiry.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241100/201808011908_crepe_Easy-Resize.com.jpg","g":[]},{"id":241101,"n":"Crepe De Calabresa","d":"Calabresa moída com catupiry ou mussarela.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241101/201808011908_crepe_Easy-Resize.com.jpg","g":[{"t":"Escolha seu queijo","min":1,"max":1,"o":[{"n":"Catupiry","p":0},{"n":"Mussarela","p":0}]}]},{"id":241102,"n":"Crepe De Presunto e Queijo","d":"Presunto e queijo temperado com orégano.","p":37.9,"img":"https://cdn.neemo.com.br/uploads/item/photo/241102/201808011908_crepe_Easy-Resize.com.jpg","g":[]}]}]},{"nome":"Batata e maionese","subs":[{"t":"BATATA FRITA","items":[{"id":290520,"n":"Batata Frita","d":"Porção de batata frita.","p":9.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290520/201808011854_batata_Easy-Resize.com.jpg","g":[]}]},{"t":"MAIONESE TEMPERADA MATTINATA","items":[{"id":290565,"n":"Famosa Maionese Temperada Mattinata à Parte","d":"Maionese à parte - copinho de 100m.","p":4.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290565/201906201407_1iuo_m_Easy-Resize.com.jpg","g":[]},{"id":1746835,"n":"Famosa Bisnaga de Maionese temperada Mattinata","d":"","p":15.0,"img":"https://cdn.neemo.com.br/uploads/item/photo/1746835/photo.jpeg","g":[]}]}]},{"nome":"Açaí e bebidas","subs":[{"t":"AÇAÍ","items":[{"id":290566,"n":"Açaí com Guaraná no Copo 770 ml","d":"","p":25.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290566/201910181053_wqa5_a_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":0,"max":5,"o":[{"n":"Leite Em Pó Batido No Açaí","p":3.5},{"n":"Leite Em Pó Separado","p":3.5},{"n":"Granola Batida No Açaí","p":3.9},{"n":"Granola Separada","p":3.9},{"n":"Morango","p":0},{"n":"Banana","p":0}]}]},{"id":290567,"n":"Açaí com Guaraná no Copo 550 ml","d":"","p":20.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290567/201910181053_wqa5_a_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":0,"max":5,"o":[{"n":"Leite Em Pó Batido No Açaí","p":3.5},{"n":"Leite Em Pó Separado","p":3.5},{"n":"Granola Batida No Açaí","p":3.9},{"n":"Granola Separada","p":3.9},{"n":"Morango","p":0},{"n":"Banana","p":0}]}]},{"id":290568,"n":"Açaí com Guaraná no Copo 330 ml","d":"","p":14.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290568/201910181053_wqa5_a_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":0,"max":5,"o":[{"n":"Leite Em Pó Batido No Açaí","p":3.5},{"n":"Leite Em Pó Separado","p":3.5},{"n":"Granola Batida No Açaí","p":3.9},{"n":"Granola Separada","p":3.9},{"n":"Morango","p":0},{"n":"Banana","p":0}]}]}]},{"t":"BEBIDAS","items":[{"id":290439,"n":"Sucos Especiais (Grande 770 ml)","d":"","p":25.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290439/201805311720_42787249_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":1,"o":[{"n":"Suco De Cupuaçu","p":0},{"n":"Suco De Graviola","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0},{"n":"Laranja","p":0}]}]},{"id":290440,"n":"Sucos Especiais (Médio 550 ml)","d":"","p":20.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290440/201805301504_42787240_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":1,"o":[{"n":"Suco De Cupuaçu","p":0},{"n":"Suco De Graviola","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0},{"n":"Laranja","p":0}]}]},{"id":290441,"n":"Sucos Especiais (Pequeno 330 ml)","d":"","p":14.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290441/201806071849_42631358_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":1,"o":[{"n":"Suco De Cupuaçu","p":0},{"n":"Suco De Graviola","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0},{"n":"Laranja","p":0}]}]},{"id":290443,"n":"Vitamina Mista","d":"","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290443/201805301504_42787240_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]}]},{"id":290444,"n":"Vitamina De Banana Com Aveia","d":"","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290444/201808011926_vitam_Easy-Resize.com.jpg","g":[{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]}]},{"id":290446,"n":"Sucos Tradicionais (Grande 770 ml)","d":"Escolha até 3 sabores e água, leite ou laranja.","p":21.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290446/201806012003_42785485_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":3,"o":[{"n":"Suco de Abacaxi","p":0},{"n":"Suco de Abacaxi Com Hortelã","p":0},{"n":"Suco de Beterraba","p":0},{"n":"Suco de Cenoura","p":0},{"n":"Suco de Goiaba","p":0},{"n":"Suco de Limão","p":0},{"n":"Suco de Mamão","p":0},{"n":"Suco de Manga","p":0},{"n":"Suco de Melancia","p":0},{"n":"Suco de Melão","p":0},{"n":"Suco de Morango","p":0},{"n":"Vitamina de Banana Com Aveia","p":0},{"n":"Vitamina Mista","p":0},{"n":"Suco de Laranja","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0}]}]},{"id":290452,"n":"Sucos Tradicionais (Médio 550 ml)","d":"Escolha até 3 sabores e água, leite ou laranja.","p":17.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290452/201806012003_42785461_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":3,"o":[{"n":"Suco De Abacaxi","p":0},{"n":"Suco De Abacaxi Com Hortelã","p":0},{"n":"Suco De Beterraba","p":0},{"n":"Suco De Cenoura","p":0},{"n":"Suco De Goiaba","p":0},{"n":"Suco De Limão","p":0},{"n":"Suco De Mamão","p":0},{"n":"Suco De Manga","p":0},{"n":"Suco De Melancia","p":0},{"n":"Suco De Melão","p":0},{"n":"Suco De Morango","p":0},{"n":"Vitamina De Banana Com Aveia","p":0},{"n":"Vitamina Mista","p":0},{"n":"Suco de Laranja","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0}]}]},{"id":290453,"n":"Sucos Tradicionais (Pequeno 330ml)","d":"Escolha até 3 sabores e água, leite ou laranja.","p":12.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290453/201806011956_42631278_Easy-Resize.com.jpg","g":[{"t":"Escolha o sabor","min":1,"max":3,"o":[{"n":"Suco De Abacaxi","p":0},{"n":"Suco De Abacaxi Com Hortelã","p":0},{"n":"Suco De Beterraba","p":0},{"n":"Suco De Cenoura","p":0},{"n":"Suco De Goiaba","p":0},{"n":"Suco De Mamão","p":0},{"n":"Suco De Manga","p":0},{"n":"Suco De Melancia","p":0},{"n":"Suco De Melão","p":0},{"n":"Suco De Morango","p":0},{"n":"Vitamina De Banana Com Aveia","p":0},{"n":"Vitamina Mista","p":0},{"n":"Suco de Laranja","p":0},{"n":"Suco de Limão","p":0},{"n":"Suco de Maça","p":0}]},{"t":"Escolha sua opção","min":1,"max":1,"o":[{"n":"Com Açúcar","p":0},{"n":"Sem Açúcar","p":0},{"n":"Com Adoçante","p":0}]},{"t":"Escolha sua opção","min":0,"max":1,"o":[{"n":"Água","p":0},{"n":"Leite","p":0}]}]},{"id":290454,"n":"Água Mineral","d":"","p":5.0,"img":"https://cdn.neemo.com.br/uploads/item/photo/290454/_gua_com_gas_e_sem.jpg","g":[]},{"id":290455,"n":"Guaravita","d":"","p":4.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290455/Guaravita-copo-290ml-1506956150__332040_Easy-Resize.com.jpg","g":[]},{"id":290457,"n":"Matte","d":"","p":8.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290457/201808011917_mate_Easy-Resize.com.jpg","g":[{"t":"Escolha o tipo de matte","min":1,"max":1,"o":[{"n":"Matte Normal","p":0},{"n":"Matte Zero","p":0}]}]},{"id":290460,"n":"Refrigerante","d":"","p":8.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290460/201808011914_refri_Easy-Resize.com.jpg","g":[{"t":"Escolha seu refrigerante","min":1,"max":1,"o":[{"n":"Coca Cola","p":0},{"n":"Coca Cola Zero","p":0},{"n":"Guaraná","p":0},{"n":"Guaraná Zero","p":0},{"n":"Fanta Laranja","p":0},{"n":"Fanta Uva","p":0},{"n":"Sprite","p":0}]}]},{"id":290461,"n":"Cerveja Império Gold","d":"","p":9.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290461/107103ee2c_Easy-Resize.com.jpg","g":[]}]}]},{"nome":"Doces","subs":[{"t":"BRIGADEIRO GOURMET","items":[{"id":240907,"n":"Brigadeiro Gourmet De Chocolate Preto","d":"","p":6.55,"img":"https://cdn.neemo.com.br/uploads/item/photo/240907/201804061842_mat_71_Easy-Resize.com.jpg","g":[]},{"id":240911,"n":"Brigadeiro Gourmet De Ovomaltine","d":"","p":6.55,"img":"https://cdn.neemo.com.br/uploads/item/photo/240911/201803271225_mat_04_Easy-Resize.com.jpg","g":[]},{"id":240976,"n":"Brigadeiro Gourmet De Leite Ninho Com Nutella","d":"","p":6.55,"img":"https://cdn.neemo.com.br/uploads/item/photo/240976/201803271225_mat_01_Easy-Resize.com.jpg","g":[]}]},{"t":"DOCINHOS TRADICIONAIS","items":[{"id":240977,"n":"Casadinho","d":"Brigadeiro branco + brigadeiro preto.","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/240977/201906201344_3Evv_c_Easy-Resize.com.jpg","g":[]},{"id":240978,"n":"Brigadeiro Crocante","d":"","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/240978/201804061840_mat_66_Easy-Resize.com.jpg","g":[]},{"id":290468,"n":"Brigadeiro Preto","d":"","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/290468/201804061840_mat_65_Easy-Resize.com.jpg","g":[]},{"id":290474,"n":"Brigadeiro Branco","d":"","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/290474/201803271225_mat_08_Easy-Resize.com.jpg","g":[]},{"id":290476,"n":"Nozes","d":"","p":6.55,"img":"https://cdn.neemo.com.br/uploads/item/photo/290476/201804061841_mat_68_Easy-Resize.com.jpg","g":[]},{"id":290478,"n":"Cajuzinho","d":"","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/290478/201804061841_mat_67_Easy-Resize.com.jpg","g":[]},{"id":327905,"n":"Palha Italiana","d":"","p":5.45,"img":"https://cdn.neemo.com.br/uploads/item/photo/327905/palha_italiana.jpg","g":[]}]},{"t":"TORTINHAS","items":[{"id":290479,"n":"Tortinha De Limão","d":"","p":9.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290479/201910181054_9U5e_t_Easy-Resize.com.jpg","g":[]},{"id":290481,"n":"Tortinha De Morango","d":"","p":9.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290481/201910181056_uKfw_t_Easy-Resize.com.jpg","g":[]},{"id":290483,"n":"Tortinha De Brigadeiro","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290483/201910181106_InVk_t_Easy-Resize.com.jpg","g":[]}]},{"t":"MOUSSES","items":[{"id":290506,"n":"Mousse De Limão","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290506/201803271030_42630892_Easy-Resize.com.jpg","g":[]},{"id":290507,"n":"Mousse de Maracujá","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290507/201803271029_42630891_Easy-Resize.com.jpg","g":[]},{"id":290508,"n":"Mousse Mesclado","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290508/201803271227_mat_17_Easy-Resize.com.jpg","g":[]},{"id":290509,"n":"Mousse de Chocolate","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/290509/201803271227_mat_16_Easy-Resize.com.jpg","g":[]}]},{"t":"PAVÊS","items":[{"id":290487,"n":"Pavê Cheesecake de Goiabada","d":"Pavê de creamcheese + goiabada.","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290487/201804061854_mat_60_Easy-Resize.com.jpg","g":[]},{"id":290488,"n":"Pavê Fantasia","d":"Pavê de chocolate preto + chocolate branco.","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290488/201803271226_mat_11_Easy-Resize.com.jpg","g":[]},{"id":290489,"n":"Pavê de Chocolate Branco","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290489/201804061853_mat_55_Easy-Resize.com.jpg","g":[]},{"id":290490,"n":"Pavê de Chocolate Preto","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290490/201804061853_mat_56_Easy-Resize.com.jpg","g":[]},{"id":290491,"n":"Pavê Torta Alemã","d":"Crocante de castanha de caju + ganache.","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290491/201803271226_mat_12_Easy-Resize.com.jpg","g":[]},{"id":290493,"n":"Pavê de Palha Italiana","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290493/201811011824_pave__Easy-Resize.com.jpg","g":[]},{"id":290494,"n":"Pavê de Bombom Ouro Branco","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290494/201811011823_pave__Easy-Resize.com.jpg","g":[]},{"id":290496,"n":"Pavê de Bombom","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290496/201804061854_mat_58_Easy-Resize.com.jpg","g":[]},{"id":290497,"n":"Pavê de Leite Ninho Com Mousse de Chocolate","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290497/201804061853_mat_57_Easy-Resize.com.jpg","g":[]},{"id":290499,"n":"Pavê Torta de Banana","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290499/201906201339_I0m1_p_Easy-Resize.com.jpg","g":[]},{"id":290502,"n":"Pavê de Kit Kat","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290502/201811011822_pave__Easy-Resize.com.jpg","g":[]},{"id":290503,"n":"Pavê Bem Casado","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290503/201906201337_ghuS_b_Easy-Resize.com.jpg","g":[]},{"id":290504,"n":"Pavê de Oreo","d":"","p":14.5,"img":"https://cdn.neemo.com.br/uploads/item/photo/290504/201803271030_42630973_Easy-Resize.com.jpg","g":[]}]},{"t":"PUDINS","items":[{"id":240902,"n":"Pudim De Leite","d":"","p":11.95,"img":"https://cdn.neemo.com.br/uploads/item/photo/240902/201804061840_mat_62_Easy-Resize.com.jpg","g":[]}]}]}];
+
+// ---------- utilidades ----------
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const brl = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const MIN = new Set(['de', 'da', 'do', 'das', 'dos', 'e', 'com', 'sem', 'no', 'na', 'ou', 'à', 'a', 'em', 'para']);
+function bonito(s) {
+  s = s.trim();
+  if (s !== s.toUpperCase() && !/^[A-Z ]{6,}/.test(s)) return s.split(' ').map((w, i) => (i > 0 && MIN.has(w.toLowerCase())) ? w.toLowerCase() : (i === 0 ? w.charAt(0).toUpperCase() + w.slice(1) : w)).join(' ');
+  return s.toLowerCase().split(' ').map((w, i) => (i > 0 && MIN.has(w)) ? w : w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+}
+const ICON = {
+  mais: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  menos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  lixo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>',
+  lapis: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
+  ajuda: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></svg>',
+  voltar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>',
+  seta: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  sacola: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>',
+  relogio: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+  sino: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>',
+};
+
+// ---------- cardápio: grafia e ajustes dos dados da loja online ----------
+const GRAFIA = [
+  [/\bItalinos\b/gi, 'Italianos'], [/\bacais\b/gi, 'açaís'], [/\bacai\b/gi, 'açaí'], [/\b(açaís?) p\b/gi, '$1 P'],
+  [/Cheesebu(r)?guer/gi, 'Cheeseburger'], [/Eggcheesebuger/gi, 'Eggcheeseburger'], [/\bHamurgue\b/gi, 'Hambúrguer'], [/\bHamburguer\b/gi, 'Hambúrguer'],
+  [/GOSTOSAO/gi, 'Gostosão'], [/Promocões/gi, 'Promoções'], [/\bGuarana\b/gi, 'Guaraná'], [/\bCcoa\b/gi, 'Coca'], [/\bColca\b/gi, 'Coca'],
+  [/\bMinerinho\b/gi, 'Mineirinho'], [/\bfilet\b/gi, 'filé'], [/\bmaça\b/gi, 'maçã'], [/\boregano\b/gi, 'orégano'], [/\bá parte\b/gi, 'à parte'],
+  [/\b100m\b\.?/g, '100 ml'], [/(\d)ml\b/g, '$1 ml'], [/(\+ ?\d+ )refrigerante\b/gi, '$1refrigerantes'], [/\s+\)/g, ')'], [/\)\)/g, ')'],
+];
+const grafia = (t) => GRAFIA.reduce((a, [r, n]) => a.replace(r, n), t || '');
+const RECUSA = /^n[ãa]o (quero|desejo)/i;
+// "Escolha sua opção" se repete no mesmo produto; o nome sai do que o grupo oferece.
+function nomeDoGrupo(g) {
+  const ns = g.o.map((o) => o.n.toLowerCase()).join(' | ');
+  if (/açúcar|adoçante/.test(ns)) return 'Adoçar';
+  if (/(^|[^a-zà-ú])água/.test(ns)) return 'Bater com';
+  if (/(^|[^a-zà-ú])pão/.test(ns)) return 'Pão';
+  if (/atum|ricota/.test(ns)) return 'Recheio';
+  if (/granola|morango|leite em pó/.test(ns)) return 'Acompanhamentos';
+  return null;
+}
+// Ordem dos grupos: o que define o lanche, depois ajustes, depois a maionese (oferta), depois extras.
+function rankGrupo(g) {
+  if (g.min === 0) return 3;
+  if (g.max === 1 && g.o.some((o) => RECUSA.test(o.n))) return 2;
+  if (/molho|adoçar|bater/i.test(g.t)) return 1;
+  return 0;
+}
+const DESTAQUES = ['Big Mattinata', 'Mattinata', 'Italiano Com Cebola', 'Italiano Sem Cebola', 'TRIO BIG MATTINATA', 'Gourmet Espetáculo', 'Batata Frita', 'Famosa Maionese Temperada Mattinata à Parte', 'Coxinha Com Catupiry', 'Açaí com Guaraná no Copo 550 ml', 'Sucos Tradicionais (Médio 550 ml)', 'Pavê Torta Alemã'];
+const PRODUTOS = new Map();
+MENU.forEach((sec) => sec.subs.forEach((sub) => {
+  sub.t = grafia(sub.t);
+  sub.items.forEach((p) => {
+    p.nb = grafia(bonito(p.n));
+    p.d = grafia(p.d);
+    p.g.forEach((g) => {
+      g.o.forEach((x) => { x.n = grafia(x.n); });
+      g.t = nomeDoGrupo(g) && /^escolha sua opç/i.test(g.t.trim()) ? nomeDoGrupo(g) : grafia(g.t);
+      // Grupo pago e obrigatório com mais de uma escolha (açaí do combo pedia 5 granolas) vira opcional.
+      if (g.min > 1 && g.o.some((o) => o.p > 0)) { g.min = 0; g.max = Math.min(g.max, 2); }
+      g.tipo = g.max === 1 ? 'unico' : g.min > 1 ? 'qtd' : 'varios';
+      g.recusa = g.tipo === 'unico' ? g.o.findIndex((o) => RECUSA.test(o.n)) : -1;
+    });
+    p.g = p.g.map((g, i) => [g, i]).sort((a, b) => rankGrupo(a[0]) - rankGrupo(b[0]) || a[1] - b[1]).map((x) => x[0]);
+    PRODUTOS.set(p.id, p);
+  });
+}));
+const PROD_POR_NOME = (n) => [...PRODUTOS.values()].find((p) => p.n.trim() === n);
+const destaques = DESTAQUES.map(PROD_POR_NOME).filter(Boolean);
+if (destaques.length) MENU.unshift({ nome: 'Destaques da casa', destaque: true, subs: [{ t: '', items: destaques }] });
+
+// ---------- estado ----------
+const estado = { onde: 'Comer aqui', carrinho: [], nome: '', pagamento: '' };
+let telaAtual = 'descanso';
+
+// ---------- escala do palco ----------
+function encaixar() {
+  const s = Math.min(window.innerWidth / 1080, window.innerHeight / 1920);
+  $('#palco').style.transform = `translate(-50%, -50%) scale(${s})`;
+}
+window.addEventListener('resize', encaixar);
+encaixar();
+
+// ---------- camadas ----------
+let fecharFolha = null;
+function fecharCamada() { $('#camada').innerHTML = ''; fecharFolha = null; }
+function fecharAlerta() { $('#alerta').innerHTML = ''; alertaAcaoSegura = null; }
+let alertaAcaoSegura = null;
+function limparSnack() { clearTimeout(snackTimer); $('#snack').innerHTML = ''; }
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape') return;
+  if ($('#alerta').innerHTML) return alertaAcaoSegura ? alertaAcaoSegura() : fecharAlerta();
+  if (fecharFolha) fecharFolha();
+});
+
+// ---------- navegação ----------
+const TIMERS = [];
+let intervalo = null;
+function limparTimers() { while (TIMERS.length) clearTimeout(TIMERS.pop()); clearInterval(intervalo); }
+const PASSOS = ['Pedido', 'Nome', 'Pagamento', 'Senha'];
+const PASSO_DA_TELA = { pedido: 0, nome: 1, pagamento: 2, pix: 2, cartao: 2, falha: 2 };
+function ir(id) {
+  limparTimers();
+  fecharCamada(); fecharAlerta(); limparSnack(); fecharAviso();
+  if (id === 'onde') estado.voltarDeOnde = (telaAtual === 'pedido' || telaAtual === 'cardapio') ? telaAtual : null;
+  $$('.tela').forEach((t) => { t.hidden = t.id !== id; });
+  $$(`#${id} .corpo-rolagem`).forEach((el) => { el.scrollTop = 0; });
+  telaAtual = id;
+  const topo = $(`#${id} [data-topo-passos]`);
+  if (topo) topo.innerHTML = topoComPassos(PASSO_DA_TELA[id]);
+  $$('[data-onde-txt]').forEach((el) => { el.textContent = estado.onde; });
+  const entrar = { descanso: entrarDescanso, cardapio: renderCardapio, pedido: renderPedido, nome: entrarNome, pagamento: entrarPagamento, pix: entrarPix, cartao: entrarCartao };
+  entrar[id]?.();
+  tocou();
+}
+function topoComPassos(atual) {
+  return `<img class="logo" src="https://cdn.neemo.com.br/uploads/settings_webdelivery/logo/2894/32_logo.png" alt="Mattinata">
+    <ol class="passos" aria-label="Etapas do pedido">${PASSOS.map((n, i) => `<li class="${i < atual ? 'feito' : i === atual ? 'atual' : ''}" ${i === atual ? 'aria-current="step"' : ''}><span>${i < atual ? ICON.ok : i + 1}</span>${n}</li>`).join('')}</ol>
+    <div class="esp"></div>
+    <button class="btn-ajuda" data-ajuda>${ICON.ajuda}Ajuda</button>`;
+}
+$$('[data-ajuda]').forEach((b) => { b.innerHTML = `${ICON.ajuda}Ajuda`; });
+document.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-ir]');
+  if (b) return ir(b.dataset.ir);
+  if (e.target.closest('[data-ajuda]')) return chamarAtendente();
+  if (e.target.closest('[data-cancelar]')) return cancelarPedido();
+});
+
+// ---------- ajuda e cancelamento ----------
+function chamarAtendente() {
+  dialogo({
+    icone: ICON.sino,
+    titulo: 'Um atendente já vem te ajudar',
+    texto: 'Avisamos o balcão. Seu pedido continua aqui do jeito que está.',
+    principal: 'Ok, vou esperar',
+    onPrincipal: fecharAlerta,
+  });
+}
+function cancelarPedido() {
+  if (!estado.carrinho.length && telaAtual === 'cardapio') return ir('descanso');
+  const pagando = telaAtual === 'pix' || telaAtual === 'cartao';
+  dialogo({
+    titulo: 'Cancelar o pedido?',
+    texto: pagando ? 'O pagamento em andamento é cancelado e nada é cobrado. Os itens saem do pedido.' : 'Nada foi cobrado. Os itens escolhidos saem do pedido.',
+    principal: 'Continuar pedido',
+    onPrincipal: fecharAlerta,
+    perigo: 'Cancelar pedido',
+    onPerigo: () => ir('descanso'),
+  });
+}
+// Diálogo: a ação segura é a principal; a que apaga é contornada em vermelho.
+function dialogo({ icone, titulo, texto, principal, onPrincipal, perigo, onPerigo }) {
+  $('#alerta').innerHTML = `<div class="veu centro" id="veuA"><div class="alerta" role="alertdialog" aria-modal="true" aria-labelledby="alertaTit">
+    ${icone ? `<div class="ic-alerta">${icone}</div>` : ''}
+    <h2 id="alertaTit">${esc(titulo)}</h2><p>${esc(texto)}</p>
+    <button class="btn-principal" id="aPrin">${esc(principal)}</button>
+    ${perigo ? `<button class="btn-fantasma btn-perigo" id="aPerigo">${esc(perigo)}</button>` : ''}</div></div>`;
+  alertaAcaoSegura = onPrincipal;
+  $('#aPrin').onclick = onPrincipal;
+  if (perigo) $('#aPerigo').onclick = onPerigo;
+  $('#veuA').onclick = (e) => { if (e.target.id === 'veuA') onPrincipal(); };
+  $('#aPrin').focus({ preventScroll: true });
+}
+
+// ---------- descanso ----------
+const VITRINE_DESCANSO = ['Big Mattinata', 'Italiano Com Cebola', 'Gourmet Espetáculo', 'Açaí com Guaraná no Copo 550 ml', 'Pavê Torta Alemã'];
+function entrarDescanso() {
+  estado.carrinho = []; estado.nome = ''; estado.onde = 'Comer aqui';
+  estado.novo = true; // o cardápio volta ao topo quando aparecer (tela escondida não aceita scrollTop)
+  const box = $('#descFotos');
+  $$('img.f', box).forEach((i) => i.remove());
+  const itens = VITRINE_DESCANSO.map(PROD_POR_NOME).filter((p) => p && p.img);
+  itens.forEach((p) => { const im = new Image(); im.className = 'f'; im.src = p.img; im.alt = ''; box.insertBefore(im, box.firstChild); });
+  const imgs = $$('img.f', box).reverse();
+  let i = 0;
+  const mostra = () => {
+    imgs.forEach((im, k) => im.classList.toggle('on', k === i));
+    const p = itens[i];
+    $('#descPrato').innerHTML = `<b>${esc(p.nb)}</b><span class="preco">${brl(p.p)}</span>`;
+    i = (i + 1) % imgs.length;
+  };
+  mostra();
+  intervalo = setInterval(mostra, 4500);
+}
+$('#descanso').addEventListener('click', () => ir('onde'));
+
+// ---------- onde ----------
+$$('[data-onde]').forEach((b) => b.addEventListener('click', () => {
+  estado.onde = b.dataset.onde;
+  ir(estado.voltarDeOnde || 'cardapio');
+}));
+$('#ondeVoltar').addEventListener('click', () => ir(estado.voltarDeOnde || 'descanso'));
+
+// ---------- cardápio ----------
+let cardapioMontado = false;
+function renderCardapio() {
+  if (!cardapioMontado) montarCardapio();
+  if (estado.novo) {
+    estado.novo = false;
+    $('#vitrine').scrollTop = 0; $('#trilho').scrollTop = 0;
+    mostrarSecao(null);
+  }
+  atualizarBarra();
+  marcarQuantidades();
+}
+function montarCardapio() {
+  cardapioMontado = true;
+  const vit = $('#vitrine');
+  const capa = (s) => s.subs.flatMap((x) => x.items).find((p) => p.img)?.img || '';
+  const qtd = (s) => s.subs.reduce((a, x) => a + x.items.length, 0);
+  vit.innerHTML = `<section class="home" id="home">
+      <h2>O que vai ser hoje?</h2>
+      <p>Escolha uma parte do cardápio.</p>
+      <div class="tiles">${MENU.map((s, i) => `
+        <button class="tile${s.destaque ? ' larga' : ''}" data-abrir="${i}">
+          <div class="tfoto" style="background-image:url('${capa(s)}')"></div>
+          <span class="tnome">${esc(s.nome)}</span>
+          <span class="tn">${qtd(s)} ${qtd(s) === 1 ? 'item' : 'itens'}${ICON.seta}</span>
+        </button>`).join('')}</div>
+    </section>` + MENU.map((s, i) => `
+    <section id="sec-${i}" data-secao="${i}" hidden>
+      <button class="voltar-cat" data-home>${ICON.voltar}Todas as categorias</button>
+      <h2>${esc(s.nome)}</h2>
+      ${s.destaque ? '<p class="sec-sub">O italiano, os sanduíches da casa e a maionese temperada.</p>' : ''}
+      ${s.subs.map((sub) => `
+        ${s.subs.length > 1 ? `<h3>${esc(bonito(sub.t))}</h3>` : '<div style="height:24px"></div>'}
+        <div class="grade">${sub.items.map(cartaoProduto).join('')}</div>`).join('')}
+    </section>`).join('');
+  vit.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-abrir]'); if (a) return mostrarSecao(+a.dataset.abrir);
+    if (e.target.closest('[data-home]')) return mostrarSecao(null);
+    const p = e.target.closest('[data-prod]'); if (p) abrirProduto(+p.dataset.prod);
+  });
+}
+// Uma categoria por vez; "Todas as categorias" volta aos blocos.
+function mostrarSecao(i) {
+  $('#home').hidden = i != null;
+  $$('[data-secao]').forEach((s) => { s.hidden = +s.dataset.secao !== i; });
+  $('#vitrine').scrollTop = 0;
+  marcarQuantidades();
+}
+function ativarTrilho(i) {
+  $$('#trilho button').forEach((b) => b.classList.toggle('ativo', +b.dataset.sec === i));
+  $('#trilho .ativo')?.scrollIntoView({ block: 'nearest' });
+}
+function cartaoProduto(p) {
+  return `<button class="prod" data-prod="${p.id}">
+    <div class="foto" style="${p.img ? `background-image:url('${p.img}')` : ''}"><span class="no-pedido" data-badge="${p.id}" hidden></span></div>
+    <div class="info">
+      <span class="nome">${esc(p.nb)}</span>
+      ${p.d ? `<span class="desc">${esc(p.d)}</span>` : ''}
+      <span class="rodape"><span class="valor preco">${brl(p.p)}</span><span class="mais" aria-hidden="true">${ICON.mais}</span></span>
+    </div></button>`;
+}
+function marcarQuantidades() {
+  const qtd = new Map();
+  estado.carrinho.forEach((l) => qtd.set(l.id, (qtd.get(l.id) || 0) + l.q));
+  $$('[data-badge]').forEach((el) => {
+    const q = qtd.get(+el.dataset.badge);
+    el.hidden = !q;
+    if (q) el.innerHTML = `${ICON.ok}${q} no pedido`;
+  });
+}
+const opsVisiveis = (l) => l.ops.filter((o) => !RECUSA.test(o.n));
+const totalLinha = (l) => (l.base + l.ops.reduce((a, o) => a + o.p, 0)) * l.q;
+const total = () => estado.carrinho.reduce((a, l) => a + totalLinha(l), 0);
+const qtdItens = () => estado.carrinho.reduce((a, l) => a + l.q, 0);
+function atualizarBarra(pulo) {
+  const q = qtdItens();
+  $('#btnVerPedido').disabled = q === 0;
+  $('#barraQtd').textContent = q;
+  $('#barraTxt').textContent = q ? 'Ver pedido e pagar' : 'Escolha seu lanche';
+  $('#barraTotal').textContent = brl(total());
+  if (pulo) { const b = $('#barra'); b.classList.remove('pulo'); void b.offsetWidth; b.classList.add('pulo'); }
+}
+$('#btnVerPedido').addEventListener('click', () => ir('pedido'));
+
+// ---------- folha do produto ----------
+// edicao: índice da linha do pedido sendo alterada (abre já preenchida).
+function abrirProduto(id, edicao = null) {
+  const p = PRODUTOS.get(id);
+  const linhaEd = edicao != null ? estado.carrinho[edicao] : null;
+  const sel = linhaEd ? linhaEd.sel.map((r) => r.slice()) : p.g.map((g) => g.o.map(() => 0));
+  if (!linhaEd) p.g.forEach((g, gi) => {
+    if (g.min === 1 && g.max === 1 && g.o.length === 1) sel[gi][0] = 1;
+    if (g.recusa >= 0) sel[gi][g.recusa] = 1; // "Não quero maionese" vem marcado: o pago é escolha do cliente
+  });
+  const inicial = JSON.stringify(sel);
+  const tocados = new Set();
+  const soma = (gi) => sel[gi].reduce((a, n) => a + n, 0);
+  let q = linhaEd ? linhaEd.q : 1;
+  $('#camada').innerHTML = `<div class="veu" id="veu"><div class="folha" role="dialog" aria-modal="true" aria-label="${esc(p.nb)}">
+    <div class="rolagem">
+      <div class="capa" style="${p.img ? `background-image:url('${p.img}')` : ''}"><button class="fechar" id="fechar" aria-label="Fechar">${ICON.x}</button></div>
+      <div class="cab"><h2>${esc(p.nb)}</h2>${p.d ? `<p>${esc(p.d)}</p>` : ''}<span class="preco">${brl(p.p)}</span></div>
+      ${p.g.map((g, gi) => `
+        <div class="grupo" data-g="${gi}">
+          <div class="grupo-cab"><b>${esc(bonito(g.t))}</b><span class="regra" data-regra="${gi}"></span></div>
+          <div class="opcoes">${g.o.map((o, oi) => g.tipo !== 'qtd' ? `
+            <button class="op" data-g="${gi}" data-o="${oi}">
+              <span class="marca ${g.tipo === 'unico' ? 'radio' : 'check'}">${ICON.ok}</span>
+              <span>${esc(bonito(o.n))}</span>
+              ${o.p ? `<span class="add preco">+ ${brl(o.p)}</span>` : ''}
+            </button>` : `
+            <div class="op-linha">
+              <button class="op" data-g="${gi}" data-o="${oi}" aria-label="Mais um: ${esc(bonito(o.n))}">
+                <span class="marca check"><span class="n"></span>${ICON.ok}</span>
+                <span>${esc(bonito(o.n))}</span>
+                ${o.p ? `<span class="add preco">+ ${brl(o.p)}</span>` : ''}
+              </button>
+              <button class="op-menos" data-menos-g="${gi}" data-menos-o="${oi}" aria-label="Menos um: ${esc(bonito(o.n))}">${ICON.menos}</button>
+            </div>`).join('')}</div>
+        </div>`).join('')}
+      <div class="obs"><label for="obs">Alguma observação?</label><textarea id="obs" maxlength="140" placeholder="Ex.: sem tomate"></textarea></div>
+    </div>
+    <div class="acoes">
+      <button class="btn-fantasma" id="folhaVoltar">Voltar</button>
+      <div class="passo"><button id="menos" aria-label="Menos um">${ICON.menos}</button><output id="q">1</output><button id="mais" aria-label="Mais um">${ICON.mais}</button></div>
+      <button class="btn-principal" id="adicionar"></button>
+    </div>
+  </div></div>`;
+  const veu = $('#veu');
+  if (linhaEd) $('#obs').value = linhaEd.obs;
+  const voltaFoco = document.activeElement;
+  fecharFolha = () => { fecharCamada(); voltaFoco?.focus?.({ preventScroll: true }); };
+  const mexeu = () => JSON.stringify(sel) !== inicial || q !== (linhaEd ? linhaEd.q : 1) || $('#obs').value.trim() !== (linhaEd ? linhaEd.obs : '');
+  const faltando = () => p.g.findIndex((g, gi) => soma(gi) < g.min);
+  const preco = () => (p.p + p.g.reduce((a, g, gi) => a + sel[gi].reduce((b, n, oi) => b + n * g.o[oi].p, 0), 0)) * q;
+  const curto = (t) => bonito(t.replace(/^(escolha|deseja)( (o|a|os|as|seu|sua|seus|suas))?\s*/i, '').replace(/\?$/, ''));
+  function pintar() {
+    p.g.forEach((g, gi) => {
+      const n = soma(gi), cheio = n >= g.max;
+      $$(`.op[data-g="${gi}"]`, veu).forEach((b) => {
+        const c = sel[gi][+b.dataset.o];
+        b.classList.toggle('sel', c > 0);
+        if (g.tipo === 'qtd') {
+          b.querySelector('.n').textContent = c > 1 ? c : '';
+          b.classList.toggle('varios', c > 1);
+          b.closest('.op-linha').classList.toggle('tem', c > 0);
+        } else b.setAttribute('aria-pressed', c > 0);
+        if (g.tipo !== 'unico') b.setAttribute('aria-disabled', cheio && c === 0 ? 'true' : 'false');
+      });
+      const r = $(`[data-regra="${gi}"]`, veu);
+      if (g.min > 0 && n < g.min) {
+        r.className = 'regra obrig';
+        r.textContent = g.tipo === 'qtd' && n > 0 ? `Faltam ${g.min - n} de ${g.min}` : g.min === g.max ? `Escolha ${g.min}` : `Escolha de ${g.min} a ${g.max}`;
+      } else if (g.min > 0) {
+        r.className = 'regra ok';
+        r.innerHTML = `${ICON.ok}${g.tipo === 'unico' ? 'Pronto' : g.tipo === 'qtd' ? `${n} de ${g.max}` : `${n} de até ${g.max}`}`;
+      } else { r.className = 'regra'; r.textContent = g.tipo === 'unico' ? 'Opcional' : (n ? `${n} de até ${g.max}` : `Opcional · até ${g.max}`); }
+    });
+    $('#q').textContent = q;
+    $('#menos').disabled = q <= 1;
+    const f = faltando(), btn = $('#adicionar');
+    btn.classList.toggle('espera', f >= 0);
+    if (f >= 0) {
+      const g = p.g[f], r = g.min - soma(f);
+      btn.innerHTML = `<span class="falta-txt">${g.tipo === 'qtd' ? `Falta${r > 1 ? 'm' : ''} ${r} em ${esc(curto(g.t))}` : `Escolha: ${esc(curto(g.t))}`}</span>`;
+    } else btn.innerHTML = `${linhaEd ? 'Salvar' : 'Adicionar'} · <span class="preco">${brl(preco())}</span>`;
+  }
+  function proximoQueFalta(gi) {
+    const f = faltando();
+    if (f > gi) $(`.grupo[data-g="${f}"]`, veu)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  veu.addEventListener('click', (e) => {
+    // Toque fora da folha só fecha se nada foi escolhido; senão a folha fica e balança.
+    if (e.target === veu) {
+      if (!mexeu()) return fecharFolha();
+      const f = $('.folha', veu); f.classList.remove('firme'); void f.offsetWidth; f.classList.add('firme');
+      return;
+    }
+    if (e.target.closest('#fechar') || e.target.closest('#folhaVoltar')) return fecharFolha();
+    const menos = e.target.closest('[data-menos-g]');
+    if (menos) {
+      const gi = +menos.dataset.menosG, oi = +menos.dataset.menosO;
+      sel[gi][oi] = Math.max(0, sel[gi][oi] - 1);
+      return pintar();
+    }
+    const op = e.target.closest('.op');
+    if (!op) return;
+    const gi = +op.dataset.g, oi = +op.dataset.o, g = p.g[gi], s = sel[gi];
+    tocados.add(gi);
+    const antes = soma(gi);
+    const cheio = () => { const r = $(`[data-regra="${gi}"]`, veu); r.classList.remove('cheio'); void r.offsetWidth; r.classList.add('cheio'); };
+    if (g.tipo === 'unico') {
+      const ja = s[oi] === 1;
+      s.fill(0);
+      if (!(ja && g.min === 0)) s[oi] = 1;
+    } else if (g.tipo === 'varios') {
+      if (s[oi]) s[oi] = 0; else if (antes < g.max) s[oi] = 1; else return cheio();
+    } else if (antes < g.max) s[oi] += 1;
+    else return cheio();
+    pintar();
+    if (g.min > 0 && antes < g.min && soma(gi) >= g.min) proximoQueFalta(gi);
+  });
+  $('#mais').addEventListener('click', () => { q = Math.min(20, q + 1); pintar(); });
+  $('#menos').addEventListener('click', () => { q = Math.max(1, q - 1); pintar(); });
+  $('#adicionar').addEventListener('click', () => {
+    const f = faltando();
+    if (f >= 0) {
+      const g = $(`.grupo[data-g="${f}"]`, veu);
+      g.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      g.classList.remove('falta'); void g.offsetWidth; g.classList.add('falta');
+      return;
+    }
+    const ops = p.g.flatMap((g, gi) => sel[gi].flatMap((c, oi) => c ? [{ n: (c > 1 ? `${c}× ` : '') + bonito(g.o[oi].n), p: g.o[oi].p * c }] : []));
+    // Recusou a maionese de propósito (tocou no "Não quero"): o pedido não oferece de novo.
+    const recusou = (linhaEd?.recusou) || p.g.some((g, gi) => g.recusa >= 0 && tocados.has(gi) && sel[gi][g.recusa]);
+    const linha = { id: p.id, nome: p.nb, img: p.img, base: p.p, ops, obs: $('#obs').value.trim(), q, sel: sel.map((r) => r.slice()), recusou };
+    if (linhaEd) { estado.carrinho[edicao] = linha; fecharFolha(); renderPedido(); }
+    else { adicionar(linha); fecharFolha(); }
+  });
+  pintar();
+  $('#fechar').focus({ preventScroll: true });
+}
+function adicionar(linha) {
+  const chave = (l) => JSON.stringify([l.id, l.ops, l.obs]);
+  const igual = estado.carrinho.find((l) => chave(l) === chave(linha));
+  if (igual) igual.q += linha.q; else estado.carrinho.push(linha);
+  atualizarBarra(true);
+  marcarQuantidades();
+}
+
+// ---------- pedido ----------
+const MAIONESE = [...PRODUTOS.values()].find((p) => /maionese temperada mattinata à parte/i.test(p.n));
+function renderPedido() {
+  const vazio = !estado.carrinho.length;
+  $('#linhas').innerHTML = vazio ? `
+    <div class="vazio">${ICON.sacola}<b>Seu pedido está vazio</b><p>Escolha um lanche no cardápio para continuar.</p>
+      <button class="btn-principal" data-ir="cardapio" style="flex:none;padding:0 56px">Ver cardápio</button></div>` : `
+    <div class="linhas">${estado.carrinho.map((l, i) => `
+      <div class="linha">
+        <button class="editar" data-editar="${i}" aria-label="Alterar ${esc(l.nome)}">
+          <div class="mini" style="${l.img ? `background-image:url('${l.img}')` : ''}"></div>
+          <div class="meio">
+            <b>${esc(l.nome)}</b>
+            ${opsVisiveis(l).length ? `<span>${opsVisiveis(l).map((o) => esc(o.n)).join(' · ')}</span>` : ''}
+            ${l.obs ? `<span>Obs.: ${esc(l.obs)}</span>` : ''}
+            <span class="preco">${brl(totalLinha(l))}</span>
+            ${PRODUTOS.get(l.id)?.g.length ? `<span class="alterar">${ICON.lapis}Alterar</span>` : ''}
+          </div>
+        </button>
+        <div class="passo">
+          <button data-l="${i}" data-d="-1" aria-label="${l.q === 1 ? 'Tirar do pedido' : 'Menos um'}">${l.q === 1 ? ICON.lixo : ICON.menos}</button>
+          <output>${l.q}</output>
+          <button data-l="${i}" data-d="1" aria-label="Mais um">${ICON.mais}</button>
+        </div>
+      </div>`).join('')}</div>`;
+  // Oferta da maionese: só para quem ainda não pediu nem recusou nesta compra.
+  const tocou_maionese = estado.carrinho.some((l) => l.recusou || /maionese/i.test(l.nome) || l.ops.some((o) => /maionese/i.test(o.n) && !RECUSA.test(o.n)));
+  $('#oferta').innerHTML = (!vazio && !tocou_maionese && MAIONESE) ? `
+    <div class="oferta">
+      <div class="mini" style="background-image:url('${MAIONESE.img}')"></div>
+      <div><b>Vai a famosa maionese temperada?</b><span>A da casa, no copinho de 100 ml</span></div>
+      <button id="addMaionese">+ <span class="preco">${brl(MAIONESE.p)}</span></button>
+    </div>` : '';
+  $('#addMaionese')?.addEventListener('click', () => {
+    adicionar({ id: MAIONESE.id, nome: 'Maionese temperada (copinho)', img: MAIONESE.img, base: MAIONESE.p, ops: [], obs: '', q: 1, sel: [] });
+    renderPedido();
+  });
+  $('#pedidoTotalLinha').hidden = vazio;
+  $('#pedidoTotal').textContent = brl(total());
+  $('#pedidoContinuar').disabled = vazio;
+}
+$('#linhas').addEventListener('click', (e) => {
+  const ed = e.target.closest('[data-editar]');
+  if (ed) { const l = estado.carrinho[+ed.dataset.editar]; if (PRODUTOS.get(l.id)?.g.length) abrirProduto(l.id, +ed.dataset.editar); return; }
+  const b = e.target.closest('[data-l]'); if (!b) return;
+  const i = +b.dataset.l, l = estado.carrinho[i];
+  if (l.q + +b.dataset.d <= 0) {
+    estado.carrinho.splice(i, 1);
+    renderPedido();
+    snack(`${l.nome} saiu do pedido`, () => { estado.carrinho.splice(i, 0, l); renderPedido(); });
+    return;
+  }
+  l.q += +b.dataset.d;
+  renderPedido();
+});
+let snackTimer;
+function snack(msg, desfazer) {
+  limparSnack();
+  $('#snack').innerHTML = `<div class="aviso-rapido" role="status"><span>${esc(msg)}</span><button id="snackDesfazer">Desfazer</button></div>`;
+  $('#snackDesfazer').onclick = () => { limparSnack(); desfazer(); };
+  snackTimer = setTimeout(limparSnack, 6000);
+}
+
+// ---------- nome ----------
+const FILAS = ['QWERTYUIOP', 'ASDFGHJKLÇ', 'ZXCVBNM', 'ÁÉÍÓÚÂÊÔÃÕ'];
+$('#teclado').innerHTML = FILAS.map((f, i) => `<div class="fila">${[...f].map((c) => `<button data-k="${c}">${c}</button>`).join('')}${i === 2 ? '<button class="media" data-k="apagar" aria-label="Apagar letra">Apagar</button>' : ''}</div>`).join('')
+  + `<div class="fila"><button data-k="-">-</button><button data-k="'" aria-label="Apóstrofo">'</button><button class="larga" data-k=" ">espaço</button></div>`;
+$('#teclado').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-k]'); if (!b) return;
+  const c = $('#campoNome');
+  if (b.dataset.k === 'apagar') c.value = c.value.slice(0, -1);
+  else if (c.value.length < 16) {
+    const k = b.dataset.k;
+    c.value += (c.value === '' || /[ \-']$/.test(c.value)) ? k : k.toLowerCase();
+  }
+});
+function entrarNome() { $('#campoNome').value = estado.nome; }
+$('#btnNomeOk').addEventListener('click', () => { estado.nome = $('#campoNome').value.trim(); ir('pagamento'); });
+$('#btnSemNome').addEventListener('click', () => { estado.nome = ''; ir('pagamento'); });
+
+// ---------- pagamento ----------
+function entrarPagamento() {
+  $('#pagTotal').textContent = brl(total());
+  $('#recap').innerHTML = `<div class="quem">${esc(estado.onde)}${estado.nome ? ` · ${esc(estado.nome)}` : ''}</div>`
+    + estado.carrinho.map((l) => `<div class="lin"><span>${l.q}× ${esc(l.nome)}</span><span class="preco">${brl(totalLinha(l))}</span></div>`).join('');
+}
+$$('[data-pagar]').forEach((b) => b.addEventListener('click', () => ir(b.dataset.pagar)));
+
+function desenharQR() {
+  const cv = $('#qr'), ctx = cv.getContext('2d'), N = 41;
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, N, N);
+  let s = Math.round(total() * 100) + 7;
+  const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  ctx.fillStyle = '#111';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) if (rnd() > 0.52) ctx.fillRect(x, y, 1, 1);
+  const olho = (x, y) => {
+    ctx.fillStyle = '#fff'; ctx.fillRect(x - 1, y - 1, 9, 9);
+    ctx.fillStyle = '#111'; ctx.fillRect(x, y, 7, 7);
+    ctx.fillStyle = '#fff'; ctx.fillRect(x + 1, y + 1, 5, 5);
+    ctx.fillStyle = '#111'; ctx.fillRect(x + 2, y + 2, 3, 3);
+  };
+  olho(0, 0); olho(N - 7, 0); olho(0, N - 7);
+}
+function contagem(el, seg, fim) {
+  const passo = () => {
+    el.textContent = `${Math.floor(seg / 60)}:${String(seg % 60).padStart(2, '0')}`;
+    if (seg-- <= 0) { clearInterval(intervalo); fim?.(); }
+  };
+  passo(); intervalo = setInterval(passo, 1000);
+}
+// Atalho de demonstração no canto: o protótipo aprova sozinho; daqui dá para adiantar ou recusar.
+function montarDemo(forma) {
+  const box = $(`[data-demo="${forma}"]`);
+  box.innerHTML = '<button aria-expanded="false">Demonstração</button>';
+  box.firstChild.onclick = () => {
+    const aberto = box.querySelector('.menu');
+    if (aberto) { aberto.remove(); box.firstChild.setAttribute('aria-expanded', 'false'); return; }
+    box.insertAdjacentHTML('afterbegin', `<div class="menu">
+      <button data-demo-acao="ok">${forma === 'pix' ? 'Confirmar o Pix agora' : 'Aprovar agora'}</button>
+      ${forma === 'cartao' ? '<button data-demo-acao="recusa">Recusar o cartão</button>' : '<button data-demo-acao="expira">Fazer o Pix expirar</button>'}</div>`);
+    box.lastChild.setAttribute('aria-expanded', 'true');
+    box.querySelector('[data-demo-acao="ok"]').onclick = () => pago(forma === 'pix' ? 'Pix' : 'Cartão');
+    box.querySelector('[data-demo-acao="recusa"]')?.addEventListener('click', recusaCartao);
+    box.querySelector('[data-demo-acao="expira"]')?.addEventListener('click', expiraPix);
+  };
+}
+const expiraPix = () => falhou('pix', 'O tempo do Pix acabou', 'Nenhum valor foi cobrado. Gere um novo código ou pague no cartão.');
+const recusaCartao = () => falhou('cartao', 'Cartão recusado', 'Nenhum valor foi cobrado. Tente outro cartão ou pague com Pix.');
+const expiraCartao = () => falhou('cartao', 'A maquininha não recebeu o cartão', 'Nenhum valor foi cobrado. Tente de novo ou pague com Pix.');
+function entrarPix() {
+  $('#pixValor').textContent = brl(total());
+  desenharQR();
+  montarDemo('pix');
+  contagem($('#pixRelogio'), 300, expiraPix);
+  TIMERS.push(setTimeout(() => pago('Pix'), 9000));
+}
+function entrarCartao() {
+  $('#maqValor').textContent = brl(total());
+  montarDemo('cartao');
+  contagem($('#cartaoRelogio'), 120, expiraCartao);
+  TIMERS.push(setTimeout(() => pago('Cartão'), 8000));
+}
+function falhou(forma, titulo, texto) {
+  ir('falha');
+  $('#falhaTitulo').textContent = titulo;
+  $('#falhaTexto').textContent = texto;
+  $('#falhaDeNovo').textContent = forma === 'pix' ? 'Gerar novo código Pix' : 'Tentar de novo no cartão';
+  $('#falhaDeNovo').onclick = () => ir(forma);
+}
+
+// ---------- pronto ----------
+function proximaSenha() {
+  let n = 101;
+  try { n = (parseInt(localStorage.getItem('mattinata-senha'), 10) || 100) + 1; if (n > 999) n = 101; localStorage.setItem('mattinata-senha', n); } catch (e) { n = 100 + Math.floor(Math.random() * 400); }
+  return n;
+}
+function pago(forma) {
+  estado.pagamento = forma;
+  mostrarPronto();
+}
+function mostrarPronto() {
+  const senha = proximaSenha();
+  const valor = total();
+  ir('pronto');
+  $('#aprovadoTxt').textContent = `Pagamento aprovado no ${estado.pagamento === 'Pix' ? 'Pix' : 'cartão'}`;
+  $('#senha').textContent = senha;
+  $('#prontoMsg').innerHTML = estado.nome
+    ? `Essa é a sua senha, <b>${esc(estado.nome)}</b>. Quando ela aparecer na TV, é só retirar no balcão.`
+    : 'Essa é a sua senha. Quando ela aparecer na TV, é só retirar no balcão.';
+  const agora = new Date();
+  const data = agora.toLocaleDateString('pt-BR') + ' ' + agora.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  $('#cupom').innerHTML = `
+    <div class="c g">MATTINATA</div>
+    <div class="c">Icaraí · Niterói</div>
+    <div class="c">${data} · Totem 1</div>
+    <hr>
+    <div class="c">SENHA</div>
+    <div class="senha-c">${senha}</div>
+    <div class="c">${esc(estado.nome || '')}${estado.nome ? ' · ' : ''}${esc(estado.onde.toUpperCase())}</div>
+    <hr>
+    ${estado.carrinho.map((l) => `
+      <div class="lin"><span>${l.q}x ${esc(l.nome)}</span><span>${brl(totalLinha(l))}</span></div>
+      ${opsVisiveis(l).map((o) => `<span class="det">${esc(o.n)}${o.p ? ' +' + brl(o.p) : ''}</span>`).join('')}
+      ${l.obs ? `<span class="det">Obs.: ${esc(l.obs)}</span>` : ''}`).join('')}
+    <hr>
+    <div class="lin g"><span>TOTAL</span><span>${brl(valor)}</span></div>
+    <div class="lin"><span>Pago com</span><span>${estado.pagamento}</span></div>
+    <hr>
+    <div class="aviso">NÃO É DOCUMENTO FISCAL</div>
+    <div class="c">Pedido feito no totem CriaTv</div>`;
+  let s = 30;
+  intervalo = setInterval(() => {
+    s--; $('#prontoVolta').textContent = `Volta ao início em ${s} s`;
+    if (s <= 0) ir('descanso');
+  }, 1000);
+}
+$('#btnNovo').addEventListener('click', () => ir('descanso'));
+
+// ---------- inatividade ----------
+// Qualquer toque cancela o aviso. Nas telas de pagamento o prazo é maior e o
+// aviso diz que o pagamento é cancelado; sem resposta, o totem limpa e volta ao início.
+let ocioso = null, avisoIntervalo = null;
+const SEM_AVISO = new Set(['descanso', 'pronto']);
+const PRAZO = { pix: 90000, cartao: 90000 };
+function fecharAviso() {
+  clearInterval(avisoIntervalo); avisoIntervalo = null;
+  $('#aviso-ocioso')?.remove();
+}
+function tocou() {
+  clearTimeout(ocioso);
+  if (avisoIntervalo) fecharAviso();
+  if (SEM_AVISO.has(telaAtual)) return;
+  ocioso = setTimeout(avisoOcioso, PRAZO[telaAtual] || 60000);
+}
+function avisoOcioso() {
+  let s = 15;
+  const pagando = telaAtual === 'pix' || telaAtual === 'cartao';
+  $('#snack').insertAdjacentHTML('beforeend', `<div class="veu centro" id="aviso-ocioso"><div class="alerta" role="alertdialog" aria-modal="true" aria-labelledby="ocTit">
+    <div class="ic-alerta">${ICON.relogio}</div>
+    <h2 id="ocTit">${pagando ? 'Ainda está pagando?' : 'Ainda está aí?'}</h2>
+    <p>${pagando ? 'Sem toque, o pagamento é cancelado e o pedido apagado' : 'Sem toque, o pedido é apagado'} em <b id="oSeg">${s}</b> segundos. Toque em qualquer lugar para continuar.</p>
+    <button class="btn-principal">Continuar</button></div></div>`);
+  avisoIntervalo = setInterval(() => {
+    s--; const e = $('#oSeg'); if (e) e.textContent = s;
+    if (s <= 0) { fecharAviso(); ir('descanso'); }
+  }, 1000);
+}
+['pointerdown', 'keydown'].forEach((ev) => document.addEventListener(ev, tocou, { passive: true, capture: true }));
+
+ir('descanso');
+</script>
+</body>
+</html>
